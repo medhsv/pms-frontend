@@ -1,0 +1,14 @@
+.pf .pf-tab{transition:background-color .2s ease,color .2s ease}
+.pf .pf-tab:hover{background:var(--seg)!important;color:var(--fg)!important}
+.pf .pf-tab[aria-current="page"]:hover{background:var(--accent-soft)!important;color:var(--accent)!important}
+.pf .pf-menu-item:hover{background:var(--seg)!important}
+.pf .pf-pill:hover{color:var(--fg)!important}
+.pf .pf-row:hover td,.pf .pf-row:hover th{background:var(--seg)}
+@keyframes pf-pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.pf .pf-pop{animation:pf-pop .16s ease-out;transform-origin:top right}
+@keyframes pf-flash-up{0%{background:var(--accent-soft)}100%{background:transparent}}
+.pf .pf-tabs::-webkit-scrollbar{display:none}
+@media (max-width:1100px){.pf .pf-grid3{grid-template-columns:repeat(1,minmax(0,1fr))!important}.pf .pf-span2{grid-column:auto!important}.pf .pf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:820px){.pf .pf-tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.pf .pf-uname{display:none!important}.pf .pf-actions{width:100%}}
+@media (max-width:560px){.pf .pf-kpis{grid-template-columns:repeat(1,minmax(0,1fr))!important}.pf .pf-body{padding:20px 16px 32px!important}.pf .pf-bar{padding:10px 16px!important}}
+@media (prefers-reduced-motion:reduce){.pf .pf-pop{animation:none}}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in or sign up</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/bd8ce4f8a7483ac0d6ec7c07b7dd0251">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pf" data-theme="{{theme}}" style="min-height: 100vh; width: 100%; display: flex; flex-wrap: wrap; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box">
+
+<section class="pf-hero" aria-label="Live portfolio preview" style="flex: 1 1 560px; min-width: 0; background: var(--hero); padding: 40px 56px 0; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"></rect><path d="M8 21l5-6 4 3 7-8" fill="none" stroke="var(--accent-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">[APP NAME]</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 38px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em">Your whole portfolio, live in one view.</h2>
+<p style="margin: 0; font-size: 16px; color: var(--muted)">Stocks, mutual funds, debt and gold — tracked together and updated as markets move.</p>
+</div>
+
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow); max-width: 560px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 13px; font-weight: 500; color: var(--muted)">Total portfolio value</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px">
+<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="overflow: visible"><circle class="pf-pulse" cx="5" cy="5" r="3" fill="var(--accent)"></circle><circle cx="5" cy="5" r="3" fill="var(--accent)"></circle></svg>
+Live · sample data
+</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1">{{valueText}}</span>
+<span class="pf-num" style="font-size: 14px; font-weight: 600; color: {{chgColor}}">{{chgText}}</span>
+</div>
+<svg viewBox="0 0 480 150" preserveAspectRatio="none" role="img" aria-label="Portfolio value trend, sample data" style="width: 100%; height: 130px; display: block; overflow: visible">
+<line x1="0" y1="37" x2="480" y2="37" stroke="var(--line)" stroke-dasharray="3 5"></line>
+<line x1="0" y1="75" x2="480" y2="75" stroke="var(--line)" stroke-dasharray="3 5"></line>
+<line x1="0" y1="113" x2="480" y2="113" stroke="var(--line)" stroke-dasharray="3 5"></line>
+<path class="pf-line" d="{{area}}" style="d: path('{{area}}')" fill="var(--accent)" fill-opacity="0.1"></path>
+<path class="pf-line" d="{{line}}" style="d: path('{{line}}')" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<circle class="pf-dot" cx="{{dotX}}" cy="{{dotY}}" r="4.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"></circle>
+</svg>
+<div style="display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 3px">
+<div style="width: 52%; background: var(--accent)"></div>
+<div style="width: 28%; background: var(--c2)"></div>
+<div style="width: 13%; background: var(--c3)"></div>
+<div style="width: 7%; background: var(--c4)"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted)">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--accent)"></span>Stocks 52%</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--c2)"></span>Mutual funds 28%</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--c3)"></span>Debt 13%</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--c4)"></span>Gold 7%</span>
+</div>
+</div>
+
+<div class="pf-toast pf-hide-sm" aria-live="polite" style="opacity: {{toastOpacity}}; transform: {{toastShift}}; max-width: 400px; display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow)">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+</span>
+<span style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">{{toast.title}}</span>
+<span style="font-size: 13px; color: var(--muted)">{{toast.body}}</span>
+</span>
+</div>
+
+<div style="margin: auto -56px 0; border-top: 1px solid var(--line); overflow: hidden; padding: 14px 0">
+<div class="pf-marquee" style="display: flex; width: max-content">
+<sc-for list="{{tickerTwice}}" as="t" hint-placeholder-count="8">
+<span class="pf-num" style="display: inline-flex; align-items: center; gap: 8px; padding: 0 22px; font-size: 13px; white-space: nowrap; border-right: 1px solid var(--line)">
+<span style="color: var(--muted)">{{t.label}}</span>
+<span style="font-weight: 600; color: {{t.color}}">{{t.arrow}} {{t.chg}}</span>
+</span>
+</sc-for>
+</div>
+</div>
+</section>
+
+<main style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; padding: 28px 40px 32px; box-sizing: border-box; background: var(--panel); gap: 24px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div class="pf-show-sm" style="display: none; align-items: center; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"></rect><path d="M8 21l5-6 4 3 7-8" fill="none" stroke="var(--accent-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 17px">[APP NAME]</span>
+</div>
+<span></span>
+<button type="button" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" class="pf-ghost" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<span>Light</span>
+</sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+<span>Dark</span>
+</sc-if>
+</button>
+</div>
+
+<div style="flex: 1; display: flex; align-items: center; justify-content: center">
+<div style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 28px">
+
+<div role="group" aria-label="Choose sign in or sign up" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: var(--seg); border: 1px solid var(--line)">
+<span class="pf-thumb" aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: var(--thumb); box-shadow: var(--shadow); transform: {{thumbX}}"></span>
+<button type="button" onClick="{{toSignin}}" aria-pressed="{{signinPressed}}" style="position: relative; height: 44px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: {{signinColor}}; cursor: pointer; border-radius: 10px">Sign In</button>
+<button type="button" onClick="{{toSignup}}" aria-pressed="{{signupPressed}}" style="position: relative; height: 44px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: {{signupColor}}; cursor: pointer; border-radius: 10px">Sign Up</button>
+</div>
+
+<sc-if value="{{isEmailStep}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{signin}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Welcome back</h1>
+<p style="margin: 0; color: var(--muted)">Sign in with a one-time code sent to your email.</p>
+</sc-if>
+<sc-if value="{{signup}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Create your account</h1>
+<p style="margin: 0; color: var(--muted)">Sign up with your email — we’ll send a code to verify it.</p>
+</sc-if>
+</div>
+
+<form onSubmit="{{genOtp}}" noValidate="{{ true }}" style="display: flex; flex-direction: column; gap: 16px; margin: 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="pf-email" style="font-size: 14px; font-weight: 600">Email ID</label>
+<div style="position: relative">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; left: 14px; top: 15px"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+<input id="pf-email" type="email" autoComplete="email" placeholder="you@example.com" value="{{email}}" onChange="{{onEmail}}" aria-invalid="{{hasError}}" aria-describedby="pf-email-err" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px 0 42px; border-radius: 12px; border: 1px solid {{inputBorder}}; background: var(--field); color: var(--fg); font: inherit; font-size: 15px; outline: none">
+</div>
+<sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+<span id="pf-email-err" role="alert" style="font-size: 13px; color: var(--danger)">{{error}}</span>
+</sc-if>
+</div>
+<button type="submit" class="pf-primary" disabled="{{loading}}" style="height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+<svg class="pf-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"></path></svg>
+<span>Sending code…</span>
+</sc-if>
+<sc-if value="{{notLoading}}" hint-placeholder-val="{{ true }}">
+<span>Generate OTP</span>
+</sc-if>
+</button>
+</form>
+
+<div style="display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 13px">
+<span style="flex: 1; height: 1px; background: var(--line)"></span>
+<span>or</span>
+<span style="flex: 1; height: 1px; background: var(--line)"></span>
+</div>
+
+<button type="button" onClick="{{google}}" disabled="{{gBusy}}" class="pf-ghost" style="height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px">
+<sc-if value="{{gBusy}}" hint-placeholder-val="{{ false }}">
+<svg class="pf-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"></path></svg>
+<span>Connecting to Google…</span>
+</sc-if>
+<sc-if value="{{gIdle}}" hint-placeholder-val="{{ true }}">
+<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"></path><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"></path><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"></path><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"></path></svg>
+<sc-if value="{{signin}}" hint-placeholder-val="{{ true }}"><span>Sign in with Google</span></sc-if>
+<sc-if value="{{signup}}" hint-placeholder-val="{{ false }}"><span>Sign up with Google</span></sc-if>
+</sc-if>
+</button>
+
+<sc-if value="{{signin}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; text-align: center; font-size: 14px; color: var(--muted)">New here? <button type="button" class="pf-link" onClick="{{toSignup}}">Create an account</button></p>
+</sc-if>
+<sc-if value="{{signup}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; text-align: center; font-size: 14px; color: var(--muted)">Already have an account? <button type="button" class="pf-link" onClick="{{toSignin}}">Sign in</button></p>
+<p style="margin: 0; text-align: center; font-size: 12px; color: var(--muted)">By continuing you agree to the <a href="#terms">Terms of Service</a> and <a href="#privacy">Privacy Policy</a>.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isOtpStep}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<button type="button" class="pf-link" onClick="{{changeEmail}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; min-height: 32px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+Change email
+</button>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">Check your inbox</h1>
+<p style="margin: 0; color: var(--muted)">Enter the 6-digit code we sent to <strong style="color: var(--fg); font-weight: 600">{{otpEmail}}</strong>.</p>
+</div>
+<form onSubmit="{{verify}}" noValidate="{{ true }}" style="display: flex; flex-direction: column; gap: 16px; margin: 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="pf-otp" style="font-size: 14px; font-weight: 600">One-time password</label>
+<input id="pf-otp" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength="6" placeholder="••••••" value="{{otp}}" onChange="{{onOtp}}" class="pf-num" style="width: 100%; box-sizing: border-box; height: 56px; padding: 0 18px; border-radius: 12px; border: 1px solid {{inputBorder}}; background: var(--field); color: var(--fg); font: inherit; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.6em; text-align: center; outline: none">
+<sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+<span role="alert" style="font-size: 13px; color: var(--danger)">{{error}}</span>
+</sc-if>
+</div>
+<button type="submit" class="pf-primary" disabled="{{loading}}" style="height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+<svg class="pf-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.2-8.6"></path></svg>
+<span>Verifying…</span>
+</sc-if>
+<sc-if value="{{notLoading}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{signin}}" hint-placeholder-val="{{ true }}"><span>Verify &amp; sign in</span></sc-if>
+<sc-if value="{{signup}}" hint-placeholder-val="{{ false }}"><span>Verify &amp; create account</span></sc-if>
+</sc-if>
+</button>
+</form>
+<p class="pf-num" style="margin: 0; text-align: center; font-size: 14px; color: var(--muted)">
+<sc-if value="{{canResend}}" hint-placeholder-val="{{ false }}">Didn’t get it? <button type="button" class="pf-link" onClick="{{resend}}">Resend code</button></sc-if>
+<sc-if value="{{waitResend}}" hint-placeholder-val="{{ true }}">Resend code in {{countdownText}}</sc-if>
+</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<span style="width: 64px; height: 64px; border-radius: 20px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+</span>
+<sc-if value="{{signin}}" hint-placeholder-val="{{ true }}"><h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 600">You’re signed in</h1></sc-if>
+<sc-if value="{{signup}}" hint-placeholder-val="{{ false }}"><h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 600">Your account is ready</h1></sc-if>
+<p style="margin: 0; color: var(--muted)">Taking you to your dashboard…</p>
+<a href="Home.dc.html" class="pf-primary" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font-size: 15px; font-weight: 600; text-decoration: none">Go to dashboard</a>
+<button type="button" class="pf-link" onClick="{{restart}}" style="font-size: 14px; min-height: 32px">Back to start (demo)</button>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<p style="margin: 0; text-align: center; font-size: 12px; color: var(--muted)">Codes expire after 10 minutes · Never share your OTP with anyone</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mode":{"editor":"enum","options":["signin","signup"],"default":"signin"},"step":{"editor":"enum","options":["email","otp","done"],"default":"email"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.tickT = setInterval(() => this.step(), 1500);
+    this.toastT = setInterval(() => this.nextToast(), 4200);
+    if (this.val('step', 'email') === 'otp') this.startCountdown();
+  }
+  componentWillUnmount() {
+    clearInterval(this.tickT); clearInterval(this.toastT); clearInterval(this.cdT);
+    clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.t3);
+  }
+  componentDidUpdate(prev) {
+    const p = this.props, ch = {};
+    ['theme', 'mode', 'step'].forEach((k) => { if (prev[k] !== p[k] && p[k] !== undefined) ch[k] = p[k]; });
+    if (Object.keys(ch).length) {
+      if (ch.step === 'otp') this.startCountdown();
+      this.setState(ch);
+    }
+  }
+  val(k, d) {
+    const s = this.state || {};
+    if (s[k] !== undefined) return s[k];
+    const p = this.props[k];
+    return p !== undefined && p !== null ? p : d;
+  }
+  rnd() { this.seed = (this.seed * 16807) % 2147483647; return (this.seed - 1) / 2147483646; }
+  ensure() {
+    if (this.series) return;
+    this.seed = 20261212;
+    let v = 100; const a = [];
+    for (let i = 0; i < 48; i++) { v += 0.12 + Math.sin(i / 4) * 0.35 + (this.rnd() - 0.5) * 1.3; a.push(v); }
+    this.series = a;
+    this.tick = [
+      { label: 'Large-cap equity', c: 0.84 }, { label: 'Mid-cap equity', c: 1.32 },
+      { label: 'Small-cap equity', c: -0.46 }, { label: 'Flexi-cap funds', c: 0.61 },
+      { label: 'Corporate debt', c: 0.08 }, { label: 'Gold', c: -0.22 },
+      { label: 'International equity', c: 0.57 }, { label: 'Liquid funds', c: 0.02 }
+    ];
+  }
+  step() {
+    this.ensure();
+    const a = this.series;
+    a.push(a[a.length - 1] + 0.1 + (this.rnd() - 0.5) * 1.6);
+    a.shift();
+    this.tick.forEach((t) => { t.c = Math.round((t.c + (this.rnd() - 0.5) * 0.18) * 100) / 100; });
+    this.forceUpdate();
+  }
+  nextToast() {
+    this.setState({ toastOff: true });
+    clearTimeout(this.t3);
+    this.t3 = setTimeout(() => {
+      const cur = (this.state && this.state.toast) || 0;
+      this.setState({ toast: cur + 1, toastOff: false });
+    }, 380);
+  }
+  startCountdown() {
+    clearInterval(this.cdT);
+    this.setState({ countdown: 30 });
+    this.cdT = setInterval(() => {
+      const c = this.state && this.state.countdown !== undefined ? this.state.countdown : 0;
+      if (c <= 1) { clearInterval(this.cdT); this.setState({ countdown: 0 }); }
+      else this.setState({ countdown: c - 1 });
+    }, 1000);
+  }
+  renderVals() {
+    this.ensure();
+    const theme = this.val('theme', 'light');
+    const mode = this.val('mode', 'signin');
+    const stepName = this.val('step', 'email');
+    const email = this.val('email', '');
+    const otp = this.val('otp', '');
+    const loading = !!this.val('loading', false);
+    const gBusy = !!this.val('gBusy', false);
+    const error = this.val('error', '');
+    const countdown = this.val('countdown', 30);
+    const signin = mode !== 'signup';
+
+    const a = this.series, W = 480, H = 150, P = 10;
+    const mn = Math.min.apply(null, a), mx = Math.max.apply(null, a), rg = (mx - mn) || 1;
+    const pts = a.map((v, i) => [(i / (a.length - 1)) * W, P + (1 - (v - mn) / rg) * (H - 2 * P)]);
+    const line = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    const area = line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z';
+    const last = pts[pts.length - 1];
+    const startV = 1784320;
+    const value = Math.round(startV * a[a.length - 1] / a[0]);
+    const diff = value - startV, pct = diff / startV * 100, up = diff >= 0;
+    const inr = (n) => '₹' + Math.abs(n).toLocaleString('en-IN');
+
+    const items = this.tick.map((t) => ({
+      label: t.label,
+      chg: Math.abs(t.c).toFixed(2) + '%',
+      color: t.c >= 0 ? 'var(--up)' : 'var(--down)',
+      arrow: t.c >= 0 ? '▲' : '▼'
+    }));
+
+    const toasts = [
+      { title: 'SIP executed', body: '₹5,000 invested in a flexi-cap fund' },
+      { title: 'Dividend credited', body: '₹1,240 added to your cash balance' },
+      { title: 'Goal on track', body: 'Home down-payment is 62% funded' },
+      { title: 'Rebalance ready', body: 'Equity is 4% above your target mix' }
+    ];
+    const ti = ((this.state && this.state.toast) || 0) % toasts.length;
+    const toastOff = !!(this.state && this.state.toastOff);
+
+    const set = (o) => this.setState(o);
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email).trim());
+    const cd = Math.max(0, countdown);
+
+    return {
+      theme,
+      isDark: theme === 'dark',
+      isLight: theme !== 'dark',
+      themeLabel: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: () => set({ theme: theme === 'dark' ? 'light' : 'dark' }),
+
+      signin, signup: !signin,
+      thumbX: signin ? 'translateX(0%)' : 'translateX(100%)',
+      signinPressed: signin ? 'true' : 'false',
+      signupPressed: signin ? 'false' : 'true',
+      signinColor: signin ? 'var(--fg)' : 'var(--muted)',
+      signupColor: signin ? 'var(--muted)' : 'var(--fg)',
+      toSignin: () => { clearTimeout(this.t1); set({ mode: 'signin', step: 'email', error: '', otp: '', loading: false }); },
+      toSignup: () => { clearTimeout(this.t1); set({ mode: 'signup', step: 'email', error: '', otp: '', loading: false }); },
+
+      isEmailStep: stepName === 'email',
+      isOtpStep: stepName === 'otp',
+      isDone: stepName === 'done',
+
+      email,
+      onEmail: (e) => set({ email: e.target.value, error: '' }),
+      hasError: !!error,
+      error,
+      inputBorder: error ? 'var(--danger)' : 'var(--line)',
+      loading, notLoading: !loading,
+      genOtp: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (loading) return;
+        if (!validEmail) {
+          set({ error: String(email).trim() ? 'Enter a valid email address, like name@example.com.' : 'Enter your email address to get a code.' });
+          return;
+        }
+        set({ loading: true, error: '' });
+        this.t1 = setTimeout(() => { set({ loading: false, step: 'otp', otp: '' }); this.startCountdown(); }, 900);
+      },
+
+      gBusy, gIdle: !gBusy,
+      google: () => {
+        if (gBusy) return;
+        set({ gBusy: true });
+        this.t2 = setTimeout(() => set({ gBusy: false }), 1800);
+      },
+
+      otp,
+      otpEmail: String(email).trim() || 'you@example.com',
+      onOtp: (e) => set({ otp: String(e.target.value).replace(/\D/g, '').slice(0, 6), error: '' }),
+      verify: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (loading) return;
+        if (String(otp).length < 6) { set({ error: 'Enter all 6 digits of the code.' }); return; }
+        set({ loading: true, error: '' });
+        this.t1 = setTimeout(() => { clearInterval(this.cdT); set({ loading: false, step: 'done' }); }, 900);
+      },
+      changeEmail: () => { clearInterval(this.cdT); set({ step: 'email', otp: '', error: '' }); },
+      canResend: cd === 0,
+      waitResend: cd > 0,
+      countdownText: '0:' + String(cd).padStart(2, '0'),
+      resend: () => { set({ otp: '', error: '' }); this.startCountdown(); },
+      restart: () => set({ step: 'email', otp: '', email: '', error: '' }),
+
+      valueText: inr(value),
+      chgText: (up ? '▲ +' : '▼ −') + inr(diff) + ' (' + Math.abs(pct).toFixed(2) + '%) today',
+      chgColor: up ? 'var(--up)' : 'var(--down)',
+      line, area,
+      dotX: last[0].toFixed(1),
+      dotY: last[1].toFixed(1),
+      tickerTwice: items.concat(items),
+      toast: toasts[ti],
+      toastOpacity: toastOff ? '0' : '1',
+      toastShift: toastOff ? 'translateY(6px)' : 'translateY(0)'
+    };
+  }
+}
+</script>
+</body>
+</html>
