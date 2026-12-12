@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loading</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/bd8ce4f8a7483ac0d6ec7c07b7dd0251">
+<link rel="stylesheet" href="/_blob/b9eafa72e906b58050b24fdf6b288967">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pf" data-theme="{{theme}}" role="status" aria-live="polite" aria-busy="{{busy}}" style="min-height: 100vh; width: 100%; box-sizing: border-box; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 48px 24px; text-align: center">
+
+<div style="position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center">
+<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true" style="position: absolute; inset: 0">
+<circle cx="66" cy="66" r="60" fill="none" stroke="var(--line)" stroke-width="3"></circle>
+<circle class="pf-ring" cx="66" cy="66" r="60" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="90 287"></circle>
+</svg>
+<svg class="pf-breathe" width="76" height="76" viewBox="0 0 32 32" aria-hidden="true">
+<rect width="32" height="32" rx="9" fill="var(--accent)"></rect>
+<path class="pf-draw" d="M8 21l5-6 4 3 7-8" fill="none" stroke="var(--accent-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">[APP NAME]</h1>
+<p class="pf-fade" style="margin: 0; min-height: 24px; font-size: 16px; color: var(--muted); opacity: {{msgOpacity}}">{{message}}</p>
+</div>
+
+<div style="width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 10px">
+<div role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}" style="height: 6px; border-radius: 999px; background: var(--seg); overflow: hidden">
+<div class="pf-fill" style="height: 100%; width: {{width}}; border-radius: 999px; background: var(--accent)"></div>
+</div>
+<span class="pf-num" style="font-size: 13px; font-weight: 600; color: var(--muted)">{{pctText}}</span>
+</div>
+
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted)">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+Secure, encrypted connection
+</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"loop":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => this.step(), 140);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.hold); clearTimeout(this.fade); }
+  componentDidUpdate(prev) {
+    if (prev.theme !== this.props.theme && this.props.theme !== undefined) this.setState({ theme: this.props.theme });
+  }
+  step() {
+    const s = this.state || {};
+    const p = s.p || 0;
+    if (p >= 100) return;
+    const next = Math.min(100, p + Math.max(0.6, (100 - p) * 0.06 * (0.5 + Math.random())));
+    const msgIdx = Math.min(3, Math.floor(next / 25));
+    if (msgIdx !== (s.msg || 0)) {
+      this.setState({ fadeOut: true });
+      clearTimeout(this.fade);
+      this.fade = setTimeout(() => this.setState({ msg: msgIdx, fadeOut: false }), 220);
+    }
+    if (next > 99.4) {
+      this.setState({ p: 100, done: true });
+      const loop = this.props.loop !== false;
+      if (loop) this.hold = setTimeout(() => this.setState({ p: 0, msg: 0, done: false }), 1400);
+      return;
+    }
+    this.setState({ p: next });
+  }
+  renderVals() {
+    const s = this.state || {};
+    const theme = s.theme !== undefined ? s.theme : (this.props.theme || 'light');
+    const p = Math.round(s.p || 0);
+    const messages = ['Securing your session…', 'Fetching your holdings…', 'Updating live prices…', 'Building your dashboard…'];
+    const message = s.done ? 'All set' : messages[s.msg || 0];
+    return {
+      theme,
+      busy: s.done ? 'false' : 'true',
+      message,
+      msgOpacity: s.fadeOut ? '0' : '1',
+      pct: p,
+      pctText: p + '%',
+      width: p + '%'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -26,9 +26,12 @@ Each screen is one `.dc.html` file, an HTML template plus a small logic class. I
 | `screens/SignIn-Dark`, `SignUp-Light`, `SignUp-Dark`, `OTP-Light`, `OTP-Dark` | Thin wrappers that show `Main` with different props. They're state previews, not separate screens. |
 | `screens/Home.dc.html` | **Home / Dashboard.** Top bar (logo, 4 tabs, theme toggle, user menu) plus dashboard body. Props: `theme`, `tab` (dashboard/insights/news/portfolio). |
 | `screens/Home-Dark.dc.html` | Wrapper: Home in dark mode. |
+| `screens/Loader.dc.html` | **Loader.** Full-screen loading screen shown after sign-in and on first load, before Home. Props: `theme`, `loop` (design-only demo restart). |
+| `screens/Loader-Dark.dc.html` | Wrapper: Loader in dark mode. |
 | `screens/canvas.json` | Canvas layout and the spec notes (see `notes`). |
 | `styles/theme-and-auth.css` | **Design tokens** (CSS variables for light and dark), animations, focus styles, breakpoints. |
 | `styles/home.css` | Top bar, tab, menu and table hover states, plus dashboard breakpoints. |
+| `styles/loader.css` | Loader animations: line draw, spinning ring, logo pulse, progress-bar fill; reduced-motion overrides. |
 
 ## Design tokens
 
@@ -78,6 +81,14 @@ Theme is set with `data-theme="light|dark"` on the root `.pf` element. All colou
 **Responsive**
 - Auth: below 900 px the form comes first.
 - Home: KPIs go to 2 columns below 1100 px and 1 column below 560 px. Below 820 px the tabs get their own scrollable row and the user name hides.
+
+**Loader**
+- Fills the whole viewport (`min-height: 100vh; width: 100%`), centred, with no top bar. Uses the same theme tokens and `data-theme`.
+- From top to bottom: a 132px ring (track in `--line`, a spinning 90° arc in `--accent`, 1.2 s per turn) around a 76px logo mark that pulses (scale 1→1.05, 1.8 s) while its chart line redraws (stroke-dash draw, 1.8 s loop); then `[APP NAME]` (Space Grotesk 700, 32px); then a status line (16px, `--muted`); then a 280 × 6px progress bar (`--seg` track, `--accent` fill) with the % below it; then a small lock line at the bottom.
+- The status line fades between steps at 25/50/75/100%: "Securing your session…" → "Fetching your holdings…" → "Updating live prices…" → "Building your dashboard…" → "All set".
+- In the app, drive progress from real load steps (session check, holdings fetch, prices, render), not a timer. Then route to `/home`.
+- Accessibility: `role="status"`, `aria-live="polite"`, `aria-busy` while loading, and the bar has `role="progressbar"` with `aria-valuenow`. Under reduced motion, there's no spin or pulse and the line is shown complete.
+- "Secure, encrypted connection" is placeholder copy. Keep it only if it's accurate.
 
 **Accessibility**
 - Use real `<button>`, `<label>`, `<input>` elements, `aria-pressed` on toggles, `aria-current="page"` on the active tab, and `aria-label` on icon buttons.
