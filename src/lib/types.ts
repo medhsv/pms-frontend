@@ -1,20 +1,11 @@
-export type UserOut = {
-  id: string;
-  email: string;
-  first_name: string | null;
-  middle_name: string | null;
-  last_name: string | null;
-  date_of_birth: string | null;
-  mobile_number: string | null;
-  role: "SUPER_ADMIN" | "STANDARD_USER" | "VIEWER";
-};
+import type { components } from "./api-types";
 
-export type AuthResponse = {
-  access_token: string;
-  refresh_token: string;
-  profile_complete: boolean;
-  user: UserOut;
-};
+// Response shapes below are aliases onto the backend's generated OpenAPI
+// types (see src/lib/api-types.ts, regenerated via `npm run sync-types`) so a
+// backend field rename/removal breaks this build at compile time instead of
+// failing silently at runtime.
+export type UserOut = components["schemas"]["UserOut"];
+export type AuthResponse = components["schemas"]["AuthResponse"];
 
 export function isProfileComplete(user: UserOut): boolean {
   return Boolean(user.first_name && user.last_name && user.date_of_birth && user.mobile_number);
@@ -30,61 +21,9 @@ export function initials(user: UserOut): string {
   return parts.map((p) => p[0]).join("").toUpperCase();
 }
 
-export type AccountOut = {
-  id: string;
-  user_id: string;
-  name: string;
-  broker_or_amc: string | null;
-  account_identifier: string | null;
-  primary_source: "BROKER_API" | "ECAS_PDF" | "MANUAL" | "AUTO_SIP";
-  created_at: string;
-};
-
-export type ShareOut = {
-  id: string;
-  account_id: string;
-  granted_to_user_id: string;
-  permission_level: "OWNER" | "EDITOR" | "VIEWER";
-  granted_by_user_id: string;
-};
-
-export type SipScheduleOut = {
-  id: string;
-  account_id: string;
-  asset_id: string;
-  sip_mode: "AMOUNT" | "QUANTITY";
-  amount: string | null;
-  quantity: string | null;
-  frequency: "DAILY" | "WEEKLY" | "MONTHLY";
-  execution_day: number;
-  start_date: string;
-  next_run_date: string;
-  status: "ACTIVE" | "PAUSED" | "STOPPED";
-};
-
-export type TransactionOut = {
-  id: string;
-  account_id: string;
-  asset_id: string;
-  txn_date: string;
-  txn_type: "BUY" | "SELL";
-  source: "BROKER_API" | "ECAS_PDF" | "MANUAL" | "AUTO_SIP";
-  units: string;
-  price: string;
-  amount: string;
-  fees: string;
-  duplicate?: boolean;
-};
-
-export type AssetSearchResult = {
-  scheme_code: string;
-  scheme_name: string;
-};
-
-export type AssetOut = {
-  id: string;
-  isin: string | null;
-  amfi_code: string | null;
-  name: string;
-  asset_type: string;
-};
+export type AccountOut = components["schemas"]["AccountOut"];
+export type ShareOut = components["schemas"]["ShareOut"];
+export type SipScheduleOut = components["schemas"]["SipScheduleOut"];
+export type TransactionOut = components["schemas"]["TransactionOut"];
+export type AssetSearchResult = components["schemas"]["AssetSearchResult"];
+export type AssetOut = components["schemas"]["AssetOut"];

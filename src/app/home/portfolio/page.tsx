@@ -38,7 +38,7 @@ export default function PortfolioPage() {
   }, []);
 
   return (
-    <div className="pf-body" style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 32px 48px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 24 }}>
+    <div className="pf-body" style={{ width: "100%", padding: "32px 32px 48px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 24 }}>
       <h1 className="font-display" style={{ margin: 0, fontSize: 32, lineHeight: 1.2, fontWeight: 600, letterSpacing: "-0.02em" }}>Portfolio Manager</h1>
       {error && <p style={{ color: "var(--danger)", fontSize: 14 }}>{error}</p>}
 

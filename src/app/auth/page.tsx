@@ -148,10 +148,16 @@ export default function AuthPage() {
     }
   };
 
+  useEffect(() => {
+    if (step !== "done") return;
+    const timer = setTimeout(() => router.push("/home"), 900);
+    return () => clearTimeout(timer);
+  }, [step, router]);
+
   const inputBorder = error ? "var(--danger)" : "var(--line)";
 
   return (
-    <div style={{ width: "100%", display: "flex", flexWrap: "wrap", background: "var(--bg)", color: "var(--fg)", boxSizing: "border-box" }}>
+    <div style={{ width: "100%", minHeight: "100vh", display: "flex", flexWrap: "wrap", background: "var(--bg)", color: "var(--fg)", boxSizing: "border-box" }}>
       <AuthHero />
 
       <main style={{ flex: "1 1 440px", minWidth: 0, display: "flex", flexDirection: "column", padding: "28px 40px 32px", boxSizing: "border-box", background: "var(--panel)", gap: 24 }}>
@@ -160,7 +166,7 @@ export default function AuthPage() {
         </div>
 
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ width: "100%", maxWidth: 400, display: "flex", flexDirection: "column", gap: 28 }}>
+          <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 28 }}>
             {step !== "profile" && step !== "done" && (
               <div role="group" aria-label="Choose sign in or sign up" style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", padding: 4, borderRadius: 14, background: "var(--seg)", border: "1px solid var(--line)" }}>
                 <span aria-hidden="true" className="pf-thumb" style={{ position: "absolute", top: 4, bottom: 4, left: 4, width: "calc(50% - 4px)", borderRadius: 10, background: "var(--thumb)", boxShadow: "var(--shadow)", transform: signin ? "translateX(0%)" : "translateX(100%)" }} />

@@ -111,7 +111,7 @@ export function AuthHero() {
         </span>
       </div>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 560 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h2 className="font-display" style={{ margin: 0, fontSize: 38, lineHeight: 1.15, fontWeight: 600, letterSpacing: "-0.02em" }}>
           Your whole portfolio, live in one view.
         </h2>
@@ -120,7 +120,7 @@ export function AuthHero() {
         </p>
       </div>
 
-      <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 20, padding: "22px 24px", boxShadow: "var(--shadow)", maxWidth: 560, display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 20, padding: "22px 24px", boxShadow: "var(--shadow)", display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 13, fontWeight: 500, color: "var(--muted)" }}>Total portfolio value</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 12, fontWeight: 600, color: "var(--accent)", background: "var(--accent-soft)", padding: "4px 10px", borderRadius: 999 }}>
@@ -164,7 +164,7 @@ export function AuthHero() {
       <div
         className="pf-toast pf-hide-sm"
         aria-live="polite"
-        style={{ opacity: toastOff ? 0 : 1, transform: toastOff ? "translateY(6px)" : "translateY(0)", maxWidth: 400, display: "flex", alignItems: "center", gap: 12, background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "12px 16px", boxShadow: "var(--shadow)" }}
+        style={{ opacity: toastOff ? 0 : 1, transform: toastOff ? "translateY(6px)" : "translateY(0)", alignSelf: "flex-start", display: "flex", alignItems: "center", gap: 12, background: "var(--card)", border: "1px solid var(--line)", borderRadius: 14, padding: "12px 16px", boxShadow: "var(--shadow)" }}
       >
         <span style={{ flex: "none", width: 34, height: 34, borderRadius: 10, background: "var(--accent-soft)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
