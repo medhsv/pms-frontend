@@ -1,0 +1,24 @@
+.pf{--bg:#F6F8F7;--panel:#FFFFFF;--hero:#E9F0ED;--card:#FFFFFF;--line:#D6DEDA;--fg:#0E1A16;--muted:#55646C;--accent:#0B7A54;--accent-fg:#FFFFFF;--accent-soft:#D4ECE2;--seg:#E7ECEA;--thumb:#FFFFFF;--danger:#B42318;--up:#0B7A54;--down:#B42318;--field:#FFFFFF;--c2:#3D6FD9;--c3:#B7791F;--c4:#8A979E;--shadow:0 1px 2px rgba(14,26,22,.06),0 10px 28px rgba(14,26,22,.07);color-scheme:light}
+.pf[data-theme="dark"]{--bg:#0B1115;--panel:#0E151A;--hero:#111C22;--card:#16222A;--line:#27353F;--fg:#E8EEF1;--muted:#9AAAB4;--accent:#34D399;--accent-fg:#052E1F;--accent-soft:#123A2E;--seg:#18232B;--thumb:#26353F;--danger:#FF8A80;--up:#34D399;--down:#FF8A80;--field:#121B21;--c2:#7FA7FF;--c3:#F0B860;--c4:#5D6C75;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.38);color-scheme:dark}
+.pf,.pf *{transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.pf input::placeholder{color:var(--muted);opacity:.85}
+.pf input:focus{border-color:var(--accent)!important}
+.pf button:focus-visible,.pf a:focus-visible,.pf input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pf button:disabled{opacity:.55;cursor:not-allowed}
+.pf .pf-link{background:none;border:0;padding:0;font:inherit;color:var(--accent);font-weight:600;cursor:pointer}
+.pf .pf-link:hover{text-decoration:underline}
+.pf .pf-primary:hover:not(:disabled){filter:brightness(1.08)}
+.pf .pf-ghost:hover:not(:disabled){background:var(--seg)!important}
+@keyframes pf-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pf .pf-marquee{animation:pf-marquee 32s linear infinite}
+@keyframes pf-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.pf .pf-pulse{animation:pf-pulse 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pf-spin{to{transform:rotate(360deg)}}
+.pf .pf-spin{animation:pf-spin .8s linear infinite;transform-origin:center;transform-box:fill-box}
+.pf .pf-thumb{transition:transform .32s cubic-bezier(.3,.7,.2,1),background-color .25s ease}
+.pf .pf-toast{transition:opacity .35s ease,transform .35s ease}
+.pf .pf-line{transition:d .9s ease}
+.pf .pf-dot{transition:cx .9s ease,cy .9s ease}
+.pf .pf-num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.pf .pf-marquee,.pf .pf-pulse,.pf .pf-spin{animation:none}.pf,.pf *{transition:none!important}}
+@media (max-width:900px){.pf .pf-hero{order:2}.pf .pf-hide-sm{display:none!important}.pf .pf-show-sm{display:flex!important}}

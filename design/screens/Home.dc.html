@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home — Dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/bd8ce4f8a7483ac0d6ec7c07b7dd0251">
+<link rel="stylesheet" href="/_blob/f575af8d30fa0a62c79c6c42c264142e">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pf-holdings{border-collapse:separate;border-spacing:0;overflow:clip}
+.pf-holdings thead th{border-bottom:1px solid var(--line)}
+.pf-holdings tbody td,.pf-holdings tbody th{border-bottom:1px solid var(--line)}
+.pf-holdings tbody tr:last-child td,.pf-holdings tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div class="pf" data-theme="{{theme}}" style="min-height: 100vh; width: 100%; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box">
+
+<header class="pf-bar" style="background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; box-sizing: border-box">
+<a href="#dashboard" onClick="{{goDashboard}}" aria-label="[APP NAME] home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); flex: none">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"></rect><path d="M8 21l5-6 4 3 7-8" fill="none" stroke="var(--accent-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">[APP NAME]</span>
+</a>
+
+<nav class="pf-tabs" aria-label="Main" style="display: flex; gap: 4px; flex: 1 1 auto; min-width: 0">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" class="pf-tab" onClick="{{t.go}}" aria-current="{{t.current}}" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.color}}; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+{{t.label}}
+</button>
+</sc-for>
+</nav>
+
+<div style="display: flex; align-items: center; gap: 12px; margin-left: auto; flex: none">
+<button type="button" class="pf-ghost" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</sc-if>
+</button>
+
+<span aria-hidden="true" style="width: 1px; height: 28px; background: var(--line)"></span>
+
+<div style="position: relative">
+<button type="button" class="pf-ghost" onClick="{{toggleMenu}}" aria-haspopup="menu" aria-expanded="{{menuOpenStr}}" aria-label="Account menu for Aarav Sharma" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 10px 0 6px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--fg); font: inherit; cursor: pointer">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; letter-spacing: 0.02em">AS</span>
+<span class="pf-uname" style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25">
+<span style="font-size: 14px; font-weight: 600">Aarav Sharma</span>
+<span style="font-size: 12px; color: var(--muted)">Individual investor</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{chevron}}; transition: transform .2s ease"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="position: fixed; inset: 0; background: transparent; border: 0; cursor: default; z-index: 20"></button>
+<div role="menu" class="pf-pop" style="position: absolute; right: 0; top: 56px; width: 260px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px; z-index: 30; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">AS</span>
+<span style="display: flex; flex-direction: column; min-width: 0; line-height: 1.3">
+<span style="font-size: 14px; font-weight: 600">Aarav Sharma</span>
+<span style="font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">aarav@example.com</span>
+</span>
+</div>
+<span aria-hidden="true" style="height: 1px; background: var(--line); margin: 0 6px 4px"></span>
+<button type="button" role="menuitem" class="pf-menu-item" onClick="{{closeMenu}}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+Settings
+</button>
+<a href="Main.dc.html" role="menuitem" class="pf-menu-item" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border-radius: 10px; color: var(--danger); font-size: 14px; font-weight: 500; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+Sign out
+</a>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+
+<sc-if value="{{onDashboard}}" hint-placeholder-val="{{ true }}">
+<div class="pf-body" style="max-width: 1376px; margin: 0 auto; padding: 32px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; color: var(--muted)">{{dateText}}</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">{{greeting}}, Aarav</h1>
+</div>
+<div class="pf-actions" style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" class="pf-ghost" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
+Import holdings
+</button>
+<button type="button" class="pf-primary" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+Add transaction
+</button>
+</div>
+</div>
+
+<div class="pf-kpis" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 13px; font-weight: 500; color: var(--muted)">Net worth</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--accent)">
+<svg width="8" height="8" viewBox="0 0 10 10" aria-hidden="true" style="overflow: visible"><circle class="pf-pulse" cx="5" cy="5" r="3" fill="var(--accent)"></circle><circle cx="5" cy="5" r="3" fill="var(--accent)"></circle></svg>
+LIVE
+</span>
+</div>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15">{{netWorth}}</span>
+<span class="pf-num" style="font-size: 13px; color: var(--muted)">Across 4 asset classes</span>
+</div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 500; color: var(--muted)">Today’s gain / loss</span>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: {{dayColor}}">{{dayAbs}}</span>
+<span class="pf-num" style="font-size: 13px; font-weight: 600; color: {{dayColor}}">{{dayPct}}</span>
+</div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 500; color: var(--muted)">Total invested</span>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15">₹15,20,000</span>
+<span class="pf-num" style="font-size: 13px; color: var(--muted)">Next SIP: ₹5,000 on 15 Dec</span>
+</div>
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 500; color: var(--muted)">Overall returns</span>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: {{totColor}}">{{totAbs}}</span>
+<span class="pf-num" style="font-size: 13px; font-weight: 600; color: {{totColor}}">{{totPct}}</span>
+</div>
+</div>
+
+<div class="pf-grid3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<section class="pf-span2" aria-label="Portfolio performance" style="grid-column: span 2; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Portfolio performance</h2>
+<span class="pf-num" style="font-size: 14px; font-weight: 600; color: {{rangeColor}}">{{rangeChg}}</span>
+</div>
+<div role="group" aria-label="Time range" style="display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--seg)">
+<sc-for list="{{ranges}}" as="r" hint-placeholder-count="5">
+<button type="button" class="pf-pill" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="min-width: 44px; height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: {{r.bg}}; color: {{r.color}}; box-shadow: {{r.shadow}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{r.label}}</button>
+</sc-for>
+</div>
+</div>
+<svg viewBox="0 0 800 220" preserveAspectRatio="none" role="img" aria-label="Portfolio value over the selected range, sample data" style="width: 100%; height: 240px; display: block; overflow: visible">
+<line x1="0" y1="55" x2="800" y2="55" stroke="var(--line)" stroke-dasharray="3 5"></line>
+<line x1="0" y1="110" x2="800" y2="110" stroke="var(--line)" stroke-dasharray="3 5"></line>
+<line x1="0" y1="165" x2="800" y2="165" stroke="var(--line)" stroke-dasharray="3 5"></line>
+<path class="pf-line" d="{{area}}" style="d: path('{{area}}')" fill="var(--accent)" fill-opacity="0.1"></path>
+<path class="pf-line" d="{{line}}" style="d: path('{{line}}')" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<circle class="pf-dot" cx="{{dotX}}" cy="{{dotY}}" r="5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"></circle>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--muted)">
+<span>{{rangeStart}}</span>
+<span>Now</span>
+</div>
+</section>
+
+<section aria-label="Asset allocation" style="background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Asset allocation</h2>
+<div style="position: relative; width: 180px; height: 180px; align-self: center">
+<svg width="180" height="180" viewBox="0 0 140 140" role="img" aria-label="Stocks 52%, mutual funds 28%, debt 13%, gold 7%" style="transform: rotate(-90deg)">
+<circle cx="70" cy="70" r="54" fill="none" stroke="var(--accent)" stroke-width="18" stroke-dasharray="174.4 339.3" stroke-dashoffset="0"></circle>
+<circle cx="70" cy="70" r="54" fill="none" stroke="var(--c2)" stroke-width="18" stroke-dasharray="93 339.3" stroke-dashoffset="-176.4"></circle>
+<circle cx="70" cy="70" r="54" fill="none" stroke="var(--c3)" stroke-width="18" stroke-dasharray="42.1 339.3" stroke-dashoffset="-271.4"></circle>
+<circle cx="70" cy="70" r="54" fill="none" stroke="var(--c4)" stroke-width="18" stroke-dasharray="21.8 339.3" stroke-dashoffset="-315.5"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2">
+<span style="font-size: 12px; color: var(--muted)">4 classes</span>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 600">32 assets</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--accent)"></span><span style="flex: 1">Stocks</span><span class="pf-num" style="font-weight: 600">52%</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--c2)"></span><span style="flex: 1">Mutual funds</span><span class="pf-num" style="font-weight: 600">28%</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--c3)"></span><span style="flex: 1">Debt</span><span class="pf-num" style="font-weight: 600">13%</span></div>
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--c4)"></span><span style="flex: 1">Gold</span><span class="pf-num" style="font-weight: 600">7%</span></div>
+</div>
+</section>
+
+<section class="pf-span2" aria-label="Top holdings" style="grid-column: span 2; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px 0 8px; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 24px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Top holdings</h2>
+<button type="button" class="pf-link" onClick="{{goPortfolio}}" style="font-size: 14px; min-height: 32px">View all in Portfolio Manager</button>
+</div>
+<div style="overflow-x: auto">
+<table class="pf-holdings pf-num" style="width: 100%; min-width: 680px; font-size: 14px">
+<thead>
+<tr>
+<th scope="col" style="width: 31%; text-align: left; padding: 10px 12px 10px 24px; font-size: 12px; font-weight: 600; color: var(--muted)">Holding</th>
+<th scope="col" style="width: 10%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--muted)">Qty</th>
+<th scope="col" style="width: 13%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--muted)">Avg. cost</th>
+<th scope="col" style="width: 14%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--muted)">Price</th>
+<th scope="col" style="width: 14%; text-align: right; padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--muted)">Day change</th>
+<th scope="col" style="width: 18%; text-align: right; padding: 10px 24px 10px 12px; font-size: 12px; font-weight: 600; color: var(--muted)">Current value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="pf-row">
+<th scope="row" style="text-align: left; padding: 12px 12px 12px 24px; font-weight: 400"><div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 600">Kestrel Bank Ltd</span><span style="font-size: 12px; color: var(--muted)">Stock · Banking</span></div></th>
+<td style="text-align: right; padding: 12px">120</td>
+<td style="text-align: right; padding: 12px">₹1,412.50</td>
+<td style="text-align: right; padding: 12px; font-weight: 600">{{h0.price}}</td>
+<td style="text-align: right; padding: 12px; font-weight: 600; color: {{h0.color}}">{{h0.chg}}</td>
+<td style="text-align: right; padding: 12px 24px 12px 12px; font-weight: 600">{{h0.value}}</td>
+</tr>
+<tr class="pf-row">
+<th scope="row" style="text-align: left; padding: 12px 12px 12px 24px; font-weight: 400"><div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 600">Orbit Flexi Cap Fund</span><span style="font-size: 12px; color: var(--muted)">Mutual fund · Equity</span></div></th>
+<td style="text-align: right; padding: 12px">8,420.3</td>
+<td style="text-align: right; padding: 12px">₹58.20</td>
+<td style="text-align: right; padding: 12px; font-weight: 600">{{h1.price}}</td>
+<td style="text-align: right; padding: 12px; font-weight: 600; color: {{h1.color}}">{{h1.chg}}</td>
+<td style="text-align: right; padding: 12px 24px 12px 12px; font-weight: 600">{{h1.value}}</td>
+</tr>
+<tr class="pf-row">
+<th scope="row" style="text-align: left; padding: 12px 12px 12px 24px; font-weight: 400"><div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 600">Nimbus Infra Ltd</span><span style="font-size: 12px; color: var(--muted)">Stock · Infrastructure</span></div></th>
+<td style="text-align: right; padding: 12px">300</td>
+<td style="text-align: right; padding: 12px">₹412.00</td>
+<td style="text-align: right; padding: 12px; font-weight: 600">{{h2.price}}</td>
+<td style="text-align: right; padding: 12px; font-weight: 600; color: {{h2.color}}">{{h2.chg}}</td>
+<td style="text-align: right; padding: 12px 24px 12px 12px; font-weight: 600">{{h2.value}}</td>
+</tr>
+<tr class="pf-row">
+<th scope="row" style="text-align: left; padding: 12px 12px 12px 24px; font-weight: 400"><div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 600">Harbor Corporate Bond Fund</span><span style="font-size: 12px; color: var(--muted)">Mutual fund · Debt</span></div></th>
+<td style="text-align: right; padding: 12px">7,640.0</td>
+<td style="text-align: right; padding: 12px">₹24.80</td>
+<td style="text-align: right; padding: 12px; font-weight: 600">{{h3.price}}</td>
+<td style="text-align: right; padding: 12px; font-weight: 600; color: {{h3.color}}">{{h3.chg}}</td>
+<td style="text-align: right; padding: 12px 24px 12px 12px; font-weight: 600">{{h3.value}}</td>
+</tr>
+<tr class="pf-row">
+<th scope="row" style="text-align: left; padding: 12px 12px 12px 24px; font-weight: 400"><div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 600">Meridian Gold ETF</span><span style="font-size: 12px; color: var(--muted)">ETF · Gold</span></div></th>
+<td style="text-align: right; padding: 12px">1,500</td>
+<td style="text-align: right; padding: 12px">₹61.10</td>
+<td style="text-align: right; padding: 12px; font-weight: 600">{{h4.price}}</td>
+<td style="text-align: right; padding: 12px; font-weight: 600; color: {{h4.color}}">{{h4.chg}}</td>
+<td style="text-align: right; padding: 12px 24px 12px 12px; font-weight: 600">{{h4.value}}</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-label="AI Insights" style="background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"></path></svg>
+</span>
+<h2 style="margin: 0; font-size: 16px; font-weight: 600; flex: 1">AI Insights</h2>
+<span style="font-size: 12px; font-weight: 600; color: var(--muted)">3 new</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: var(--c3)">Rebalance</span>
+<span style="font-size: 14px">Equity is 4% above your target mix. Moving about ₹72,000 to debt brings it back in line.</span>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: var(--accent)">Performance</span>
+<span style="font-size: 14px">Orbit Flexi Cap is ahead of its category average by 2.1% this year.</span>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: var(--c2)">Idle cash</span>
+<span style="font-size: 14px">₹1.2 lakh has sat in savings for 60 days. A liquid fund could put it to work.</span>
+</div>
+</div>
+<button type="button" class="pf-ghost" onClick="{{goInsights}}" style="margin-top: auto; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Open AI Insights</button>
+</section>
+</div>
+
+<section aria-label="News for your holdings" style="background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">News for your holdings <span style="font-size: 12px; font-weight: 500; color: var(--muted)">· sample feed</span></h2>
+<button type="button" class="pf-link" onClick="{{goNews}}" style="font-size: 14px; min-height: 32px">See all news</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="#news-1" style="text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: var(--muted)">[Source] · 12 min ago · Kestrel Bank</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.35">[Headline about a holding goes here]</span>
+</a>
+<a href="#news-2" style="text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: var(--muted)">[Source] · 1 hr ago · Markets</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.35">[Market-wide headline goes here]</span>
+</a>
+<a href="#news-3" style="text-decoration: none; color: var(--fg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: var(--muted)">[Source] · 3 hr ago · Gold</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.35">[Commodity headline goes here]</span>
+</a>
+</div>
+</section>
+
+</div>
+</sc-if>
+
+<sc-if value="{{offDashboard}}" hint-placeholder-val="{{ false }}">
+<div class="pf-body" style="max-width: 1376px; margin: 0 auto; padding: 32px 32px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">{{tabTitle}}</h1>
+<div style="border: 1px dashed var(--line); border-radius: 20px; min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 32px; color: var(--muted)">
+<span style="font-size: 16px; font-weight: 600; color: var(--fg)">This screen is designed next</span>
+<span style="max-width: 420px">The top bar stays the same on every screen. Pick Dashboard to go back.</span>
+<button type="button" class="pf-primary" onClick="{{goDashboard}}" style="margin-top: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Back to Dashboard</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"tab":{"editor":"enum","options":["dashboard","insights","news","portfolio"],"default":"dashboard"},"$preview":{"width":1440,"height":1460}}'>
+class Component extends DCLogic {
+  componentDidMount() { this.tickT = setInterval(() => this.step(), 1500); }
+  componentWillUnmount() { clearInterval(this.tickT); }
+  componentDidUpdate(prev) {
+    const p = this.props, ch = {};
+    ['theme', 'tab'].forEach((k) => { if (prev[k] !== p[k] && p[k] !== undefined) ch[k] = p[k]; });
+    if (Object.keys(ch).length) this.setState(ch);
+  }
+  val(k, d) {
+    const s = this.state || {};
+    if (s[k] !== undefined) return s[k];
+    const p = this.props[k];
+    return p !== undefined && p !== null ? p : d;
+  }
+  rnd() { this.seed = (this.seed * 16807) % 2147483647; return (this.seed - 1) / 2147483646; }
+  gen(n, drift, vol) {
+    let v = 100; const a = [];
+    for (let i = 0; i < n; i++) { v += drift + Math.sin(i / 5) * vol * 0.3 + (this.rnd() - 0.5) * vol; a.push(v); }
+    return a;
+  }
+  ensure() {
+    if (this.series) return;
+    this.seed = 1212;
+    this.series = {
+      '1D': this.gen(60, 0.03, 0.5),
+      '1W': this.gen(42, 0.08, 0.9),
+      '1M': this.gen(30, 0.18, 1.4),
+      '1Y': this.gen(52, 0.45, 2.2),
+      'ALL': this.gen(60, 0.9, 2.6)
+    };
+    this.hold = [
+      { qty: 120, p: 1568.2, prev: 1552.4 },
+      { qty: 8420.3, p: 71.45, prev: 71.02 },
+      { qty: 300, p: 455.6, prev: 459.1 },
+      { qty: 7640, p: 26.12, prev: 26.1 },
+      { qty: 1500, p: 64.85, prev: 65.2 }
+    ];
+  }
+  step() {
+    this.ensure();
+    const d = this.series['1D'];
+    d.push(d[d.length - 1] + 0.02 + (this.rnd() - 0.5) * 0.6);
+    d.shift();
+    this.hold.forEach((h) => { h.p = Math.max(1, h.p * (1 + (this.rnd() - 0.5) * 0.003)); });
+    this.forceUpdate();
+  }
+  renderVals() {
+    this.ensure();
+    const theme = this.val('theme', 'light');
+    const tab = this.val('tab', 'dashboard');
+    const range = this.val('range', '1D');
+    const menuOpen = !!this.val('menuOpen', false);
+    const set = (o) => this.setState(o);
+    const inr = (n, dec) => '₹' + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 });
+
+    const d1 = this.series['1D'];
+    const openV = 1784320;
+    const net = Math.round(openV * d1[d1.length - 1] / d1[0]);
+    const day = net - openV, dayUp = day >= 0;
+    const invested = 1520000, tot = net - invested, totUp = tot >= 0;
+
+    const s = this.series[range];
+    const vals = s.map((v) => net * v / s[s.length - 1]);
+    const W = 800, H = 220, P = 12;
+    const mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), rg = (mx - mn) || 1;
+    const pts = vals.map((v, i) => [(i / (vals.length - 1)) * W, P + (1 - (v - mn) / rg) * (H - 2 * P)]);
+    const line = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    const area = line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z';
+    const last = pts[pts.length - 1];
+    const rc = net - vals[0], rcUp = rc >= 0;
+    const rangeNames = { '1D': 'Today', '1W': 'Past week', '1M': 'Past month', '1Y': 'Past year', 'ALL': 'Since you started' };
+    const rangeStarts = { '1D': '9:15 am', '1W': '7 days ago', '1M': '30 days ago', '1Y': '12 months ago', 'ALL': 'Mar 2021' };
+
+    const ICONS = {
+      dashboard: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+      insights: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z',
+      news: 'M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3',
+      portfolio: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18'
+    };
+    const tabDefs = [['dashboard', 'Dashboard'], ['insights', 'AI Insights'], ['news', 'News'], ['portfolio', 'Portfolio Manager']];
+    const tabs = tabDefs.map(([id, label]) => ({
+      label, icon: ICONS[id],
+      current: tab === id ? 'page' : 'false',
+      bg: tab === id ? 'var(--accent-soft)' : 'transparent',
+      color: tab === id ? 'var(--accent)' : 'var(--muted)',
+      go: () => set({ tab: id, menuOpen: false })
+    }));
+    const ranges = ['1D', '1W', '1M', '1Y', 'ALL'].map((r) => ({
+      label: r === 'ALL' ? 'All' : r,
+      pressed: r === range ? 'true' : 'false',
+      bg: r === range ? 'var(--thumb)' : 'transparent',
+      color: r === range ? 'var(--fg)' : 'var(--muted)',
+      shadow: r === range ? 'var(--shadow)' : 'none',
+      pick: () => set({ range: r })
+    }));
+    const hv = this.hold.map((h) => {
+      const c = (h.p - h.prev) / h.prev * 100;
+      return {
+        price: inr(h.p, 2),
+        chg: (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(2) + '%',
+        color: c >= 0 ? 'var(--up)' : 'var(--down)',
+        value: inr(h.p * h.qty, 0)
+      };
+    });
+
+    const now = new Date();
+    const hr = now.getHours();
+    const titles = { insights: 'AI Insights', news: 'News', portfolio: 'Portfolio Manager', dashboard: 'Dashboard' };
+
+    return {
+      theme, isDark: theme === 'dark', isLight: theme !== 'dark',
+      themeLabel: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: () => set({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      tabs,
+      onDashboard: tab === 'dashboard', offDashboard: tab !== 'dashboard',
+      tabTitle: titles[tab] || 'Dashboard',
+      goDashboard: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ tab: 'dashboard', menuOpen: false }); },
+      goInsights: () => set({ tab: 'insights' }),
+      goNews: () => set({ tab: 'news' }),
+      goPortfolio: () => set({ tab: 'portfolio' }),
+      menuOpen, menuOpenStr: menuOpen ? 'true' : 'false',
+      chevron: menuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+      toggleMenu: () => set({ menuOpen: !menuOpen }),
+      closeMenu: () => set({ menuOpen: false }),
+      greeting: hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening',
+      dateText: now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+      netWorth: inr(net),
+      dayAbs: (dayUp ? '+' : '−') + inr(day),
+      dayPct: (dayUp ? '▲ ' : '▼ ') + Math.abs(day / openV * 100).toFixed(2) + '% today',
+      dayColor: dayUp ? 'var(--up)' : 'var(--down)',
+      totAbs: (totUp ? '+' : '−') + inr(tot),
+      totPct: (totUp ? '▲ ' : '▼ ') + Math.abs(tot / invested * 100).toFixed(2) + '% · XIRR 14.8%',
+      totColor: totUp ? 'var(--up)' : 'var(--down)',
+      ranges, line, area,
+      dotX: last[0].toFixed(1), dotY: last[1].toFixed(1),
+      rangeChg: (rcUp ? '▲ +' : '▼ −') + inr(rc) + ' (' + Math.abs(rc / vals[0] * 100).toFixed(2) + '%) · ' + rangeNames[range],
+      rangeColor: rcUp ? 'var(--up)' : 'var(--down)',
+      rangeStart: rangeStarts[range],
+      h0: hv[0], h1: hv[1], h2: hv[2], h3: hv[3], h4: hv[4]
+    };
+  }
+}
+</script>
+</body>
+</html>
