@@ -1,0 +1,28 @@
+.pf .pf-side-item{transition:background-color .2s ease,color .2s ease}
+.pf .pf-side-item:hover{background:var(--seg)!important;color:var(--fg)!important}
+.pf .pf-side-item[aria-current="page"]:hover{background:var(--accent-soft)!important;color:var(--accent)!important}
+.pf .pf-class-card{transition:border-color .2s ease,transform .2s ease}
+.pf .pf-class-card:hover{border-color:var(--accent)!important;transform:translateY(-2px)}
+.pf .pf-method:hover{color:var(--fg)!important}
+.pf .pf-drop:hover{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+.pf .pf-field:focus{border-color:var(--accent)!important}
+.pf .pf-close:hover{background:var(--seg)!important}
+.pf .pf-ptable{border-collapse:separate;border-spacing:0;overflow:clip}
+.pf .pf-ptable th,.pf .pf-ptable td{text-align:right;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.pf .pf-ptable th:first-child,.pf .pf-ptable td:first-child{text-align:left;padding-left:24px;white-space:normal}
+.pf .pf-ptable th:last-child,.pf .pf-ptable td:last-child{padding-right:24px}
+.pf .pf-ptable thead th{font-size:12px;font-weight:600;color:var(--muted);padding-top:10px;padding-bottom:10px}
+.pf .pf-ptable tbody tr:last-child th,.pf .pf-ptable tbody tr:last-child td{border-bottom:0}
+.pf .pf-ptable tbody tr:hover th,.pf .pf-ptable tbody tr:hover td{background:var(--seg)}
+@keyframes pf-slide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.pf .pf-slide{animation:pf-slide .22s ease-out}
+@media (max-width:900px){
+.pf .pf-side{flex:1 1 100%!important;border-right:0!important;border-bottom:1px solid var(--line)!important;padding:12px 16px!important}
+.pf .pf-side-groups{flex-direction:row!important;overflow-x:auto;gap:6px!important;scrollbar-width:none}
+.pf .pf-side-group{flex-direction:row!important;gap:6px!important}
+.pf .pf-side-label,.pf .pf-side-val,.pf .pf-side-head{display:none!important}
+.pf .pf-side-item{flex:none!important;white-space:nowrap}
+.pf .pf-main{padding:20px 16px 40px!important}
+}
+@media (max-width:560px){.pf .pf-form-grid{grid-template-columns:repeat(1,minmax(0,1fr))!important}.pf .pf-span-2{grid-column:auto!important}.pf .pf-uname{display:none!important}}
+@media (prefers-reduced-motion:reduce){.pf .pf-slide{animation:none}}
