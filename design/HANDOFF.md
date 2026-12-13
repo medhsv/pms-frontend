@@ -28,10 +28,14 @@ Each screen is one `.dc.html` file, an HTML template plus a small logic class. I
 | `screens/Home-Dark.dc.html` | Wrapper: Home in dark mode. |
 | `screens/Loader.dc.html` | **Loader.** Full-screen loading screen shown after sign-in and on first load, before Home. Props: `theme`, `loop` (design-only demo restart). |
 | `screens/Loader-Dark.dc.html` | Wrapper: Loader in dark mode. |
+| `screens/Portfolio.dc.html` | **Portfolio Manager.** Same top bar as Home, asset-class sidebar, class-filtered summary cards and table, and a per-class Add panel. All class data (columns, sample rows, KPIs, input methods and fields) is one config object in `data()`. Props: `theme`, `assetClass` (all/stocks/mf/etf/bonds/fd/retire/gold/realestate/cash), `panel` (Add panel open). |
+| `screens/Portfolio-FD-Dark.dc.html` | Wrapper: Portfolio Manager, Fixed deposits, dark, panel open. |
+| `screens/Portfolio-Overview.dc.html` | Wrapper: Portfolio Manager, All assets view. |
 | `screens/canvas.json` | Canvas layout and the spec notes (see `notes`). |
 | `styles/theme-and-auth.css` | **Design tokens** (CSS variables for light and dark), animations, focus styles, breakpoints. |
 | `styles/home.css` | Top bar, tab, menu and table hover states, plus dashboard breakpoints. |
 | `styles/loader.css` | Loader animations: line draw, spinning ring, logo pulse, progress-bar fill; reduced-motion overrides. |
+| `styles/portfolio.css` | Portfolio Manager: sidebar item, class-card and method hover states; table cell rules; Add-panel slide-in; breakpoints (sidebar → chip row under 900 px, one-column form under 560 px). |
 
 ## Design tokens
 
@@ -89,6 +93,41 @@ Theme is set with `data-theme="light|dark"` on the root `.pf` element. All colou
 - In the app, drive progress from real load steps (session check, holdings fetch, prices, render), not a timer. Then route to `/home`.
 - Accessibility: `role="status"`, `aria-live="polite"`, `aria-busy` while loading, and the bar has `role="progressbar"` with `aria-valuenow`. Under reduced motion, there's no spin or pulse and the line is shown complete.
 - "Secure, encrypted connection" is placeholder copy. Keep it only if it's accurate.
+
+**Portfolio Manager**
+- **Layout:** the top bar from Home (Portfolio Manager tab active). Below it is a `flex-wrap` row: a 272px sidebar (`--panel` background, right border) and the main content (`flex: 999 1 560px`).
+- **Sidebar:** the header shows "Asset classes", the total value (Space Grotesk 22px) and "Total across 9 classes". Under it, **All assets**, then three labelled groups (11px uppercase `--muted` labels):
+  - Market-linked: Stocks, Mutual funds, ETFs, Bonds
+  - Fixed income & retirement: Fixed deposits, EPF · PPF · NPS
+  - Other assets: Gold, Real estate, Cash & savings
+
+  Each item is 44px tall with an icon, a label and a short value on the right. The active item is an `--accent-soft` pill with `--accent` text and `aria-current="page"`.
+- **Selecting a class filters the whole page to it:**
+  - breadcrumb "Portfolio Manager / {class}", H1, one-line description and an **Add {class}** primary button
+  - 4 KPI cards specific to the class
+  - a holdings table whose columns depend on the class
+- **Add panel** (`flex: 1 1 340px; max-width: 440px`, slides in from the right):
+  - Title, a help line and a close button.
+  - A segmented **method switch**, shown only when the class has more than one method.
+  - Then that method's form in a 2-column grid (some fields span both columns), then a primary submit and Cancel.
+  - File fields are dashed drop zones that show the chosen file name.
+- **Methods and fields by class** (see `data()` in `Portfolio.dc.html` for exact labels and options):
+
+| Class | Methods | Key fields |
+|---|---|---|
+| Stocks | Broker tradebook · Demat CAS · Add manually | broker, file, account · depository, month, PDF, password · symbol, exchange, buy/sell, date, qty, price, charges |
+| Mutual funds | Import CAS · Add manually · Add SIP | CAMS/KFintech, period, PDF, password, account · fund, folio, txn type, date, amount, units, NAV · fund, folio, amount, SIP date, start, step-up |
+| ETFs | Broker tradebook · Add manually | as Stocks |
+| Bonds | Add manually · Import CSV | name/ISIN, type, units, face value, price, coupon, frequency, maturity, purchase date |
+| Fixed deposits | Add manually | bank, type, principal, rate, compounding, start, tenure, on-maturity action, FD number |
+| EPF · PPF · NPS | EPF · PPF · NPS | UAN, balance, as-of, contributions, passbook · bank/PO, account, opened on, balance, FY deposit · PRAN, tier, choice, balance, statement |
+| Gold | Physical · Sovereign Gold Bond · Digital gold | description, purity, grams, date, price, making charges · series, units, issue price, issue date, held in · provider, grams, avg price, date |
+| Real estate | Add property | name, type, city, purchase date/price, current estimate, loan, rent |
+| Cash & savings | Add account | name, type, bank, balance, as-of, rate, emergency-fund flag |
+
+- **All assets** shows the summary cards (net worth and three group totals), then a grid of class cards (`minmax(240px, 1fr)`). Each card has an icon, a name, its % share, its value, a share bar and a count, and clicking one selects that class. This view has no Add panel.
+- **Responsive:** below 900px the sidebar becomes a horizontally scrolling chip row above the content, with group labels, values and the header hidden. Below 560px the form goes to one column.
+- **Data:** everything shown is sample data, including the fictional names and the `[City]`, `[Series]` and `[LIVE RATE]` placeholders. In the app, the class list and totals come from holdings grouped by asset class, and each method posts to the matching ingestion endpoint. Import methods should go through the import wizard flow (preview → duplicates → confirm).
 
 **Accessibility**
 - Use real `<button>`, `<label>`, `<input>` elements, `aria-pressed` on toggles, `aria-current="page"` on the active tab, and `aria-label` on icon buttons.

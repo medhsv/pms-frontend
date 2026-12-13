@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio Manager</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/bd8ce4f8a7483ac0d6ec7c07b7dd0251">
+<link rel="stylesheet" href="/_blob/f575af8d30fa0a62c79c6c42c264142e">
+<link rel="stylesheet" href="/_blob/90677a3909e9e5ef7a542d9b2395c9cb">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pf" data-theme="{{theme}}" style="min-height: 100vh; width: 100%; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; box-sizing: border-box; display: flex; flex-direction: column">
+
+<header class="pf-bar" style="background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; box-sizing: border-box">
+<a href="Home.dc.html" aria-label="[APP NAME] home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); flex: none">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"></rect><path d="M8 21l5-6 4 3 7-8" fill="none" stroke="var(--accent-fg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em">[APP NAME]</span>
+</a>
+<nav class="pf-tabs" aria-label="Main" style="display: flex; gap: 4px; flex: 1 1 auto; min-width: 0">
+<a href="Home.dc.html" class="pf-tab" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>
+Dashboard</a>
+<a href="#ai-insights" class="pf-tab" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg>
+AI Insights</a>
+<a href="#news" class="pf-tab" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"></path></svg>
+News</a>
+<a href="#portfolio" class="pf-tab" aria-current="page" style="flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"></path></svg>
+Portfolio Manager</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px; margin-left: auto; flex: none">
+<button type="button" class="pf-ghost" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer">
+<sc-if value="{{isDark}}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</sc-if>
+<sc-if value="{{isLight}}" hint-placeholder-val="{{ true }}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</sc-if>
+</button>
+<span aria-hidden="true" style="width: 1px; height: 28px; background: var(--line)"></span>
+<div style="position: relative">
+<button type="button" class="pf-ghost" onClick="{{toggleMenu}}" aria-haspopup="menu" aria-expanded="{{menuOpenStr}}" aria-label="Account menu for Aarav Sharma" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 10px 0 6px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: var(--fg); font: inherit; cursor: pointer">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">AS</span>
+<span class="pf-uname" style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25">
+<span style="font-size: 14px; font-weight: 600">Aarav Sharma</span>
+<span style="font-size: 12px; color: var(--muted)">Individual investor</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{chevron}}; transition: transform .2s ease"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close menu" onClick="{{closeMenu}}" style="position: fixed; inset: 0; background: transparent; border: 0; cursor: default; z-index: 20"></button>
+<div role="menu" class="pf-pop" style="position: absolute; right: 0; top: 56px; width: 260px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 8px; z-index: 30; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">AS</span>
+<span style="display: flex; flex-direction: column; min-width: 0; line-height: 1.3"><span style="font-size: 14px; font-weight: 600">Aarav Sharma</span><span style="font-size: 13px; color: var(--muted)">aarav@example.com</span></span>
+</div>
+<span aria-hidden="true" style="height: 1px; background: var(--line); margin: 0 6px 4px"></span>
+<button type="button" role="menuitem" class="pf-menu-item" onClick="{{closeMenu}}" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--fg); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+Settings</button>
+<a href="Main.dc.html" role="menuitem" class="pf-menu-item" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border-radius: 10px; color: var(--danger); font-size: 14px; font-weight: 500; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>
+Sign out</a>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch; min-width: 0">
+
+<aside class="pf-side" aria-label="Asset classes" style="flex: 0 0 272px; min-width: 0; box-sizing: border-box; background: var(--panel); border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div class="pf-side-head" style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted)">Asset classes</span>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">{{totalText}}</span>
+<span style="font-size: 12px; color: var(--muted)">Total across 9 classes</span>
+</div>
+<nav class="pf-side-groups" aria-label="Filter by asset class" style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div class="pf-side-group" style="display: flex; flex-direction: column; gap: 2px">
+<sc-if value="{{g.hasLabel}}" hint-placeholder-val="{{ true }}">
+<span class="pf-side-label" style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0 12px 6px">{{g.label}}</span>
+</sc-if>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<button type="button" class="pf-side-item" onClick="{{it.pick}}" aria-current="{{it.current}}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: {{it.bg}}; color: {{it.color}}; font: inherit; font-size: 14px; font-weight: {{it.weight}}; cursor: pointer; text-align: left">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{it.icon}}"></path></svg>
+<span style="flex: 1; min-width: 0">{{it.label}}</span>
+<span class="pf-side-val pf-num" style="font-size: 12px; font-weight: 600; color: {{it.valColor}}">{{it.short}}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</nav>
+</aside>
+
+<main class="pf-main" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; color: var(--muted)">Portfolio Manager <span aria-hidden="true">/</span> {{cls.label}}</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">{{cls.title}}</h1>
+<p style="margin: 0; font-size: 14px; color: var(--muted); max-width: 640px">{{cls.desc}}</p>
+</div>
+<sc-if value="{{isClass}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="pf-primary" onClick="{{togglePanel}}" aria-expanded="{{panelOpenStr}}" aria-controls="pf-add-panel" style="height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+{{cls.addLabel}}
+</button>
+</sc-if>
+</div>
+
+<div class="pf-kpis" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{cls.kpis}}" as="k" hint-placeholder-count="4">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 13px; font-weight: 500; color: var(--muted)">{{k.label}}</span>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: {{k.color}}">{{k.value}}</span>
+<span class="pf-num" style="font-size: 12px; color: var(--muted)">{{k.sub}}</span>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{isOverview}}" hint-placeholder-val="{{ false }}">
+<section aria-label="All asset classes" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{classCards}}" as="c" hint-placeholder-count="9">
+<button type="button" class="pf-class-card" onClick="{{c.pick}}" style="text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; color: var(--fg); font: inherit; cursor: pointer">
+<span style="display: flex; align-items: center; gap: 10px; width: 100%">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+</span>
+<span style="flex: 1; font-size: 15px; font-weight: 600">{{c.label}}</span>
+<span class="pf-num" style="font-size: 12px; font-weight: 600; color: var(--muted)">{{c.pctText}}</span>
+</span>
+<span class="pf-num" style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 600">{{c.value}}</span>
+<span style="height: 6px; width: 100%; border-radius: 999px; background: var(--seg); overflow: hidden; display: block"><span style="display: block; height: 100%; width: {{c.pctText}}; background: var(--accent); border-radius: 999px"></span></span>
+<span style="font-size: 12px; color: var(--muted)">{{c.count}}</span>
+</button>
+</sc-for>
+</section>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">Pick an asset class on the left to see its holdings and add data for it.</p>
+</sc-if>
+
+<sc-if value="{{isClass}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
+
+<section aria-label="{{cls.label}} holdings" style="flex: 999 1 520px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 0 8px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 24px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">{{cls.tableTitle}}</h2>
+<span style="font-size: 13px; color: var(--muted)">{{cls.showing}}</span>
+</div>
+<div style="overflow-x: auto">
+<table class="pf-ptable pf-num" style="width: 100%; min-width: 620px; font-size: 14px">
+<thead>
+<tr>
+<sc-for list="{{cls.cols}}" as="col" hint-placeholder-count="6">
+<th scope="col">{{col}}</th>
+</sc-for>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{cls.rows}}" as="r" hint-placeholder-count="4">
+<tr>
+<th scope="row" style="font-weight: 400"><div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: var(--muted)">{{r.sub}}</span></div></th>
+<sc-for list="{{r.cells}}" as="cell" hint-placeholder-count="5">
+<td style="color: {{cell.color}}; font-weight: {{cell.w}}">{{cell.t}}</td>
+</sc-for>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ true }}">
+<section id="pf-add-panel" class="pf-slide" aria-label="{{cls.addLabel}}" style="flex: 1 1 340px; max-width: 440px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--shadow)">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<h2 style="margin: 0; font-size: 17px; font-weight: 600">{{cls.addLabel}}</h2>
+<span style="font-size: 13px; color: var(--muted)">{{method.help}}</span>
+</div>
+<button type="button" class="pf-close" onClick="{{closePanel}}" aria-label="Close add panel" style="width: 36px; height: 36px; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+
+<sc-if value="{{hasMethods}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="How do you want to add it?" style="display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--seg)">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<button type="button" class="pf-method" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="flex: 1 1 auto; min-height: 36px; padding: 0 12px; border: 0; border-radius: 9px; background: {{m.bg}}; color: {{m.color}}; box-shadow: {{m.shadow}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap">{{m.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 16px; margin: 0">
+<div class="pf-form-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="6">
+<div class="{{f.cls}}" style="grid-column: {{f.span}}; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<label for="{{f.id}}" style="font-size: 13px; font-weight: 600">{{f.label}}</label>
+<sc-if value="{{f.isInput}}" hint-placeholder-val="{{ true }}">
+<input id="{{f.id}}" class="pf-field" type="{{f.type}}" placeholder="{{f.placeholder}}" inputMode="{{f.inputMode}}" style="width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--fg); font: inherit; font-size: 14px; outline: none">
+</sc-if>
+<sc-if value="{{f.isSelect}}" hint-placeholder-val="{{ false }}">
+<select id="{{f.id}}" class="pf-field" style="width: 100%; box-sizing: border-box; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--fg); font: inherit; font-size: 14px; outline: none">
+<sc-for list="{{f.options}}" as="o" hint-placeholder-count="3">
+<option>{{o}}</option>
+</sc-for>
+</select>
+</sc-if>
+<sc-if value="{{f.isFile}}" hint-placeholder-val="{{ false }}">
+<label for="{{f.id}}" class="pf-drop" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; padding: 16px; border: 1.5px dashed var(--line); border-radius: 14px; background: var(--field); text-align: center; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
+<span style="font-size: 14px; font-weight: 600">{{fileText}}</span>
+<span style="font-size: 12px; color: var(--muted)">{{f.placeholder}}</span>
+</label>
+<input id="{{f.id}}" type="file" accept="{{f.accept}}" onChange="{{onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+</sc-if>
+<sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; color: var(--muted)">{{f.hint}}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>
+{{savedText}}
+</p>
+</sc-if>
+
+<div style="display: flex; gap: 10px">
+<button type="submit" class="pf-primary" style="flex: 1; height: 46px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-fg); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{method.submit}}</button>
+<button type="button" class="pf-ghost" onClick="{{closePanel}}" style="height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Cancel</button>
+</div>
+</form>
+</section>
+</sc-if>
+
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"assetClass":{"editor":"enum","options":["all","stocks","mf","etf","bonds","fd","retire","gold","realestate","cash"],"default":"mf"},"panel":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  componentDidUpdate(prev) {
+    const p = this.props, ch = {};
+    if (prev.theme !== p.theme && p.theme !== undefined) ch.theme = p.theme;
+    if (prev.assetClass !== p.assetClass && p.assetClass !== undefined) { ch.cls = p.assetClass; ch.method = 0; ch.saved = false; }
+    if (prev.panel !== p.panel && p.panel !== undefined) ch.panel = p.panel;
+    if (Object.keys(ch).length) this.setState(ch);
+  }
+  val(k, propKey, d) {
+    const s = this.state || {};
+    if (s[k] !== undefined) return s[k];
+    const p = this.props[propKey];
+    return p !== undefined && p !== null ? p : d;
+  }
+  data() {
+    if (this._data) return this._data;
+    const up = 'var(--up)', down = 'var(--down)', fg = 'var(--fg)';
+    const C = (t, color, bold) => ({ t, color: color || fg, w: bold || color ? '600' : '400' });
+    const R = (name, sub, cells) => ({ name, sub, cells });
+    const T = (label, placeholder, o) => Object.assign({ label, type: 'text', placeholder: placeholder || '' }, o || {});
+    const N = (label, placeholder, o) => T(label, placeholder, Object.assign({ type: 'number', inputMode: 'decimal' }, o || {}));
+    const D = (label, o) => T(label, '', Object.assign({ type: 'date' }, o || {}));
+    const S = (label, options, o) => Object.assign({ label, type: 'select', options }, o || {});
+    const FILE = (label, placeholder, accept, o) => Object.assign({ label, type: 'file', placeholder, accept, full: true }, o || {});
+    const PW = (label, hint) => T(label, 'Statement password', { type: 'password', full: true, hint });
+    const BROKERS = ['Zerodha', 'Groww', 'Upstox', 'Angel One', 'ICICI Direct', 'HDFC Securities', 'Kotak Securities', 'Other (generic CSV)'];
+    const ACCT = S('Add to account', ['Aarav — Primary', 'Aarav — Joint with spouse', '+ New account'], { full: true });
+    const K = (label, value, sub, color) => ({ label, value, sub, color: color || fg });
+
+    const classes = {
+      stocks: {
+        label: 'Stocks', group: 'market', short: '₹9.2L', total: 924500, count: '12 holdings',
+        icon: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+        desc: 'Direct equity held in your demat accounts.', addLabel: 'Add stocks', tableTitle: 'Holdings', showing: 'Showing 4 of 12',
+        kpis: [K('Current value', '₹9,24,500', '12 holdings'), K('Invested', '₹8,01,200', 'Avg. holding 2.4 yrs'), K('Total returns', '+₹1,23,300', '▲ 15.39%', up), K('Today', '+₹6,812', '▲ 0.74%', up)],
+        cols: ['Stock', 'Qty', 'Avg. cost', 'Price', 'Day change', 'Current value'],
+        rows: [
+          R('Kestrel Bank Ltd', 'NSE · Banking', [C('120'), C('₹1,412.50'), C('₹1,568.20', null, true), C('▲ 1.02%', up), C('₹1,88,184', null, true)]),
+          R('Lumen Pharma Ltd', 'NSE · Healthcare', [C('85'), C('₹2,104.00'), C('₹2,310.40', null, true), C('▲ 0.44%', up), C('₹1,96,384', null, true)]),
+          R('Nimbus Infra Ltd', 'BSE · Infrastructure', [C('300'), C('₹412.00'), C('₹455.60', null, true), C('▼ 0.76%', down), C('₹1,36,680', null, true)]),
+          R('Vantage Motors Ltd', 'NSE · Auto', [C('150'), C('₹688.00'), C('₹702.15', null, true), C('▲ 0.21%', up), C('₹1,05,323', null, true)])
+        ],
+        methods: [
+          { label: 'Broker tradebook', help: 'Upload the tradebook export from your broker.', submit: 'Import tradebook', fields: [S('Broker', BROKERS, { full: true }), FILE('Tradebook file', 'CSV or XLSX, up to 10 MB', '.csv,.xlsx'), ACCT] },
+          { label: 'Demat CAS', help: 'Consolidated statement from NSDL or CDSL.', submit: 'Import statement', fields: [S('Depository', ['NSDL', 'CDSL']), S('Statement month', ['Nov 2026', 'Oct 2026', 'Sep 2026']), FILE('CAS PDF', 'PDF emailed by NSDL / CDSL', '.pdf'), PW('PDF password', 'Usually your PAN in capitals.')] },
+          { label: 'Add manually', help: 'Log a single buy or sell trade.', submit: 'Add trade', fields: [T('Stock', 'Search name or NSE/BSE symbol', { full: true }), S('Exchange', ['NSE', 'BSE']), S('Trade type', ['Buy', 'Sell']), D('Trade date'), N('Quantity', '0'), N('Price per share (₹)', '0.00'), N('Charges (₹)', 'Optional'), ACCT] }
+        ]
+      },
+      mf: {
+        label: 'Mutual funds', group: 'market', short: '₹13.7L', total: 1372500, count: '6 funds · 3 SIPs',
+        icon: 'M21 12A9 9 0 1 1 12 3v9zM15 3.5A9 9 0 0 1 20.5 9H15z',
+        desc: 'Equity, debt, index and liquid mutual funds, including SIPs.', addLabel: 'Add mutual funds', tableTitle: 'Funds', showing: 'Showing 4 of 6',
+        kpis: [K('Current value', '₹13,72,500', '6 funds'), K('Invested', '₹11,40,000', '3 active SIPs · ₹25,000/mo'), K('Total returns', '+₹2,32,500', '▲ 20.39%', up), K('XIRR', '14.8%', 'Since Mar 2021', up)],
+        cols: ['Fund', 'Units', 'Avg. NAV', 'NAV', 'XIRR', 'Current value'],
+        rows: [
+          R('Orbit Flexi Cap Fund', 'Equity · Direct · Growth', [C('8,420.30'), C('₹58.20'), C('₹71.45', null, true), C('16.2%', up), C('₹6,01,630', null, true)]),
+          R('Summit Nifty 50 Index Fund', 'Index · Direct · Growth', [C('2,310.50'), C('₹142.10'), C('₹168.30', null, true), C('13.1%', up), C('₹3,88,857', null, true)]),
+          R('Harbor Corporate Bond Fund', 'Debt · Direct · Growth', [C('7,640.00'), C('₹24.80'), C('₹26.12', null, true), C('7.4%', up), C('₹1,99,557', null, true)]),
+          R('Delta Liquid Fund', 'Liquid · Direct · Growth', [C('52.40'), C('₹3,410.00'), C('₹3,482.10', null, true), C('6.9%', up), C('₹1,82,462', null, true)])
+        ],
+        methods: [
+          { label: 'Import CAS', help: 'One statement covers every fund across all AMCs.', submit: 'Import statement', fields: [S('Statement from', ['CAMS + KFintech (combined)', 'CAMS only', 'KFintech only']), S('Period', ['Since inception', 'Last 12 months', 'Custom range']), FILE('CAS PDF', 'Detailed CAS PDF, up to 10 MB', '.pdf'), PW('PDF password', 'The password you set when requesting the CAS.'), ACCT] },
+          { label: 'Add manually', help: 'Log a purchase, redemption or switch.', submit: 'Add transaction', fields: [T('Fund', 'Search scheme name or AMFI code', { full: true }), T('Folio number', 'e.g. 1234567/89'), S('Transaction', ['Purchase', 'SIP instalment', 'Redemption', 'Switch in', 'Switch out']), D('Date'), N('Amount (₹)', '0.00'), N('Units', '0.000'), N('NAV (₹)', 'Auto-filled for the date', { hint: 'Fetched from AMFI when you pick a date.' }), ACCT] },
+          { label: 'Add SIP', help: 'Track a recurring SIP so instalments log automatically.', submit: 'Add SIP', fields: [T('Fund', 'Search scheme name or AMFI code', { full: true }), T('Folio number', 'e.g. 1234567/89'), N('Monthly amount (₹)', '5,000'), S('SIP date', ['1st', '5th', '10th', '15th', '20th', '25th', '28th']), D('Start date'), S('Step-up', ['None', '5% yearly', '10% yearly', 'Custom']), ACCT] }
+        ]
+      },
+      etf: {
+        label: 'ETFs', group: 'market', short: '₹1.2L', total: 118115, count: '2 ETFs',
+        icon: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+        desc: 'Exchange-traded funds held in your demat account.', addLabel: 'Add ETFs', tableTitle: 'Holdings', showing: 'Showing 2 of 2',
+        kpis: [K('Current value', '₹1,18,115', '2 ETFs'), K('Invested', '₹1,10,930', ''), K('Total returns', '+₹7,185', '▲ 6.48%', up), K('Today', '−₹312', '▼ 0.26%', down)],
+        cols: ['ETF', 'Units', 'Avg. cost', 'Price', 'Day change', 'Current value'],
+        rows: [
+          R('Meridian Gold ETF', 'NSE · Gold', [C('1,500'), C('₹61.10'), C('₹64.85', null, true), C('▼ 0.54%', down), C('₹97,275', null, true)]),
+          R('Summit Bank ETF', 'NSE · Banking', [C('400'), C('₹48.20'), C('₹52.10', null, true), C('▲ 0.88%', up), C('₹20,840', null, true)])
+        ],
+        methods: [
+          { label: 'Broker tradebook', help: 'Upload the tradebook export from your broker.', submit: 'Import tradebook', fields: [S('Broker', BROKERS, { full: true }), FILE('Tradebook file', 'CSV or XLSX, up to 10 MB', '.csv,.xlsx'), ACCT] },
+          { label: 'Add manually', help: 'Log a single ETF trade.', submit: 'Add trade', fields: [T('ETF', 'Search name or symbol', { full: true }), S('Exchange', ['NSE', 'BSE']), S('Trade type', ['Buy', 'Sell']), D('Trade date'), N('Units', '0'), N('Price per unit (₹)', '0.00'), ACCT] }
+        ]
+      },
+      bonds: {
+        label: 'Bonds', group: 'market', short: '₹2.2L', total: 215000, count: '2 bonds',
+        icon: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3',
+        desc: 'Government securities, corporate bonds and NCDs.', addLabel: 'Add bonds', tableTitle: 'Bonds', showing: 'Showing 2 of 2',
+        kpis: [K('Current value', '₹2,15,000', '2 bonds'), K('Invested', '₹2,05,400', ''), K('Annual coupon', '₹15,180', 'Next on 15 Jan 2027'), K('Avg. YTM', '7.4%', 'Weighted by value')],
+        cols: ['Bond', 'Units', 'Coupon', 'Maturity', 'YTM', 'Current value'],
+        rows: [
+          R('Govt. Security 2033', 'G-Sec · Semi-annual', [C('100'), C('7.10%'), C('Oct 2033'), C('6.9%'), C('₹1,03,200', null, true)]),
+          R('Arc Housing Finance NCD', 'Secured NCD · Annual', [C('110'), C('8.30%'), C('Mar 2029'), C('7.9%'), C('₹1,11,800', null, true)])
+        ],
+        methods: [
+          { label: 'Add manually', help: 'Add a bond by name or ISIN.', submit: 'Add bond', fields: [T('Bond name or ISIN', 'e.g. IN0020230085', { full: true }), S('Type', ['G-Sec', 'State Development Loan', 'Corporate bond', 'NCD', 'Tax-free bond']), N('Units', '0'), N('Face value per unit (₹)', '1,000'), N('Purchase price per unit (₹)', '0.00'), N('Coupon rate (%)', '0.00'), S('Coupon frequency', ['Annual', 'Semi-annual', 'Quarterly', 'Monthly', 'Cumulative']), D('Maturity date'), D('Purchase date')] },
+          { label: 'Import CSV', help: 'Use our template for several bonds at once.', submit: 'Import file', fields: [FILE('Bonds CSV', 'Use the template: name, ISIN, units, price, coupon, maturity', '.csv'), ACCT] }
+        ]
+      },
+      fd: {
+        label: 'Fixed deposits', group: 'fixed', short: '₹3.0L', total: 300000, count: '2 deposits',
+        icon: 'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',
+        desc: 'Bank and NBFC fixed deposits, with maturity tracking.', addLabel: 'Add fixed deposit', tableTitle: 'Deposits', showing: 'Showing 2 of 2',
+        kpis: [K('Principal', '₹3,00,000', '2 deposits'), K('Interest earned', '+₹18,420', 'So far', up), K('Maturity value', '₹3,46,890', 'Across both deposits'), K('Next maturity', '18 Mar 2027', 'Kestrel Bank · ₹1,61,280')],
+        cols: ['Deposit', 'Principal', 'Rate', 'Start', 'Maturity', 'Maturity value'],
+        rows: [
+          R('Kestrel Bank FD', 'Cumulative · Quarterly compounding', [C('₹1,50,000'), C('7.25%'), C('18 Mar 2026'), C('18 Mar 2027'), C('₹1,61,280', null, true)]),
+          R('Coastal Small Finance Bank FD', 'Monthly payout', [C('₹1,50,000'), C('8.10%'), C('02 Jun 2025'), C('02 Jun 2028'), C('₹1,85,610', null, true)])
+        ],
+        methods: [
+          { label: 'Add manually', help: 'We work out interest and the maturity value for you.', submit: 'Add fixed deposit', fields: [T('Bank or NBFC', 'Search bank', { full: true }), S('Deposit type', ['Cumulative', 'Non-cumulative · monthly payout', 'Non-cumulative · quarterly payout', 'Tax-saver (5 yr)']), N('Principal (₹)', '0'), N('Interest rate (% p.a.)', '0.00'), S('Compounding', ['Quarterly', 'Monthly', 'Half-yearly', 'Annually']), D('Start date'), N('Tenure (months)', '12'), S('On maturity', ['Auto-renew principal', 'Auto-renew principal + interest', 'Pay out to savings']), T('FD number (optional)', 'For your reference')] }
+        ]
+      },
+      retire: {
+        label: 'EPF · PPF · NPS', group: 'fixed', short: '₹12.6L', total: 1257600, count: '3 accounts',
+        icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+        desc: 'Retirement and long-term savings schemes.', addLabel: 'Add retirement account', tableTitle: 'Accounts', showing: 'Showing 3 of 3',
+        kpis: [K('Balance', '₹12,57,600', '3 accounts'), K('Contributed this FY', '₹2,10,000', 'Apr–Dec 2026'), K('Interest / returns this FY', '+₹68,900', 'Est.', up), K('80C used', '₹1,50,000', 'Limit reached')],
+        cols: ['Scheme', 'Account', 'Yearly contribution', 'Rate / return', 'Balance'],
+        rows: [
+          R('EPF', 'Employees’ Provident Fund', [C('UAN ••••4821'), C('₹1,80,000'), C('8.25%'), C('₹6,42,300', null, true)]),
+          R('PPF', 'Public Provident Fund', [C('••••3307'), C('₹1,50,000'), C('7.1%'), C('₹3,96,800', null, true)]),
+          R('NPS Tier I', 'National Pension System', [C('PRAN ••••2210'), C('₹50,000'), C('10.4%', up), C('₹2,18,500', null, true)])
+        ],
+        methods: [
+          { label: 'EPF', help: 'Use the balance from your latest EPF passbook.', submit: 'Add EPF', fields: [T('UAN', '12-digit UAN', { full: true, inputMode: 'numeric' }), N('Current balance (₹)', '0'), D('Balance as of'), N('Your monthly contribution (₹)', '0'), N('Employer monthly contribution (₹)', '0'), FILE('EPF passbook (optional)', 'PDF from the EPFO portal', '.pdf')] },
+          { label: 'PPF', help: 'Track deposits and the 15-year maturity.', submit: 'Add PPF', fields: [T('Bank or post office', 'Where the account is held', { full: true }), T('Account number', 'Last 4 digits are enough'), D('Account opened on'), N('Current balance (₹)', '0'), N('Deposited this FY (₹)', '0', { hint: 'Max ₹1,50,000 per financial year.' })] },
+          { label: 'NPS', help: 'Add your Tier I or Tier II account.', submit: 'Add NPS', fields: [T('PRAN', '12-digit PRAN', { full: true, inputMode: 'numeric' }), S('Tier', ['Tier I', 'Tier II']), S('Investment choice', ['Auto choice', 'Active choice']), N('Current balance (₹)', '0'), D('Balance as of'), FILE('NPS statement (optional)', 'Transaction statement PDF', '.pdf')] }
+        ]
+      },
+      gold: {
+        label: 'Gold', group: 'other', short: '₹3.0L', total: 304000, count: '3 holdings',
+        icon: 'M4 8c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 8v4c0 1.7 3.6 3 8 3s8-1.3 8-3V8M4 12v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4',
+        desc: 'Physical gold, Sovereign Gold Bonds and digital gold.', addLabel: 'Add gold', tableTitle: 'Holdings', showing: 'Showing 3 of 3',
+        kpis: [K('Current value', '₹3,04,000', '65.5 g in total'), K('Invested', '₹2,41,700', ''), K('Total returns', '+₹62,300', '▲ 25.78%', up), K('Gold rate (24K)', '[LIVE RATE]/g', 'Sample: connect a price feed')],
+        cols: ['Holding', 'Type', 'Quantity', 'Avg. cost / g', 'Current value'],
+        rows: [
+          R('Jewellery', '22K · bought 2019', [C('Physical'), C('40 g'), C('₹3,420'), C('₹1,84,000', null, true)]),
+          R('SGB [Series]', '2.5% interest · matures 2031', [C('SGB'), C('20 g'), C('₹4,780'), C('₹96,000', null, true)]),
+          R('Digital gold', '24K · [Provider]', [C('Digital'), C('5.5 g'), C('₹4,190'), C('₹24,000', null, true)])
+        ],
+        methods: [
+          { label: 'Physical', help: 'Jewellery, coins or bars you hold.', submit: 'Add gold', fields: [T('Description', 'e.g. Necklace, 10 g coin', { full: true }), S('Purity', ['24K (999)', '22K (916)', '18K (750)']), N('Weight (grams)', '0.00'), D('Purchase date'), N('Purchase price (₹)', 'Total paid'), N('Making charges (₹)', 'Optional')] },
+          { label: 'Sovereign Gold Bond', help: 'RBI-issued bonds; interest is added automatically.', submit: 'Add SGB', fields: [T('Series / tranche', 'e.g. SGB 2023-24 Series III', { full: true }), N('Units (grams)', '0'), N('Issue price per gram (₹)', '0'), D('Issue date'), S('Held in', ['Demat account', 'RBI Retail Direct', 'Bank / post office'])] },
+          { label: 'Digital gold', help: 'Gold bought through an app or provider.', submit: 'Add digital gold', fields: [T('Provider', 'App or platform name', { full: true }), N('Grams', '0.000'), N('Average buy price per gram (₹)', '0'), D('First purchase date')] }
+        ]
+      },
+      realestate: {
+        label: 'Real estate', group: 'other', short: '₹85L', total: 8500000, count: '2 properties',
+        icon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+        desc: 'Homes, plots and commercial property, valued by your estimates.', addLabel: 'Add property', tableTitle: 'Properties', showing: 'Showing 2 of 2',
+        kpis: [K('Current estimate', '₹85,00,000', '2 properties'), K('Purchase value', '₹62,00,000', ''), K('Gain', '+₹23,00,000', '▲ 37.10%', up), K('Rental income', '₹22,000/mo', '1 property let out')],
+        cols: ['Property', 'Type', 'Purchase value', 'Current estimate', 'Rent / month'],
+        rows: [
+          R('Apartment', '[City] · 2 BHK', [C('Residential'), C('₹48,00,000'), C('₹66,00,000', null, true), C('₹22,000')]),
+          R('Plot', '[Area] · 1,200 sq ft', [C('Land'), C('₹14,00,000'), C('₹19,00,000', null, true), C('—')])
+        ],
+        methods: [
+          { label: 'Add property', help: 'Values are your estimate; update them any time.', submit: 'Add property', fields: [T('Property name', 'e.g. Home, Pune flat', { full: true }), S('Type', ['Apartment', 'Independent house', 'Plot / land', 'Commercial']), T('City', 'City'), D('Purchase date'), N('Purchase price (₹)', '0'), N('Current estimated value (₹)', '0'), N('Outstanding home loan (₹)', 'Optional'), N('Monthly rent (₹)', 'Optional')] }
+        ]
+      },
+      cash: {
+        label: 'Cash & savings', group: 'other', short: '₹2.0L', total: 195000, count: '2 accounts',
+        icon: 'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l3-4h11v4M17 13.5h.01',
+        desc: 'Savings and current accounts, and money kept for emergencies.', addLabel: 'Add cash account', tableTitle: 'Accounts', showing: 'Showing 2 of 2',
+        kpis: [K('Balance', '₹1,95,000', '2 accounts'), K('Emergency fund', '₹75,000', '2.1 months of expenses'), K('Interest this FY', '+₹4,120', 'Est.', up), K('Idle for 60+ days', '₹1,20,000', 'See AI Insights')],
+        cols: ['Account', 'Type', 'Bank', 'Interest', 'Balance'],
+        rows: [
+          R('Salary account', 'Updated 2 days ago', [C('Savings'), C('Kestrel Bank'), C('3.5%'), C('₹1,20,000', null, true)]),
+          R('Emergency fund', 'Updated 10 days ago', [C('Sweep-in'), C('Coastal SFB'), C('7.0%'), C('₹75,000', null, true)])
+        ],
+        methods: [
+          { label: 'Add account', help: 'Track a bank balance you update yourself.', submit: 'Add account', fields: [T('Account name', 'e.g. Salary account', { full: true }), S('Type', ['Savings', 'Current', 'Sweep-in', 'Wallet']), T('Bank', 'Bank name'), N('Balance (₹)', '0'), D('Balance as of'), N('Interest rate (%)', 'Optional'), S('Mark as emergency fund', ['No', 'Yes'])] }
+        ]
+      }
+    };
+    const order = { market: ['stocks', 'mf', 'etf', 'bonds'], fixed: ['fd', 'retire'], other: ['gold', 'realestate', 'cash'] };
+    const total = Object.keys(classes).reduce((a, k) => a + classes[k].total, 0);
+    this._data = { classes, order, total };
+    return this._data;
+  }
+  renderVals() {
+    const { classes, order, total } = this.data();
+    const theme = this.val('theme', 'theme', 'light');
+    const sel = this.val('cls', 'assetClass', 'mf');
+    const panelOpen = !!this.val('panel', 'panel', true);
+    const mIdx = this.val('method', '__none', 0);
+    const menuOpen = !!this.val('menuOpen', '__none', false);
+    const saved = !!this.val('saved', '__none', false);
+    const fileName = this.val('fileName', '__none', '');
+    const set = (o) => this.setState(o);
+    const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const crore = (n) => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : inr(n);
+    const pick = (id) => () => set({ cls: id, method: 0, saved: false, fileName: '', panel: id === 'all' ? false : true });
+
+    const mk = (id, labelOverride, iconOverride, shortOverride) => {
+      const c = classes[id] || {};
+      const on = sel === id;
+      return {
+        label: labelOverride || c.label, icon: iconOverride || c.icon, short: shortOverride || c.short,
+        current: on ? 'page' : 'false',
+        bg: on ? 'var(--accent-soft)' : 'transparent',
+        color: on ? 'var(--accent)' : 'var(--fg)',
+        valColor: on ? 'var(--accent)' : 'var(--muted)',
+        weight: on ? '600' : '500',
+        pick: pick(id)
+      };
+    };
+    const groups = [
+      { hasLabel: false, label: '', items: [mk('all', 'All assets', 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z', '₹1.33 Cr')] },
+      { hasLabel: true, label: 'Market-linked', items: order.market.map((k) => mk(k)) },
+      { hasLabel: true, label: 'Fixed income & retirement', items: order.fixed.map((k) => mk(k)) },
+      { hasLabel: true, label: 'Other assets', items: order.other.map((k) => mk(k)) }
+    ];
+
+    const isOverview = sel === 'all' || !classes[sel];
+    const K = (label, value, sub, color) => ({ label, value, sub, color: color || 'var(--fg)' });
+    let cls;
+    if (isOverview) {
+      cls = {
+        label: 'All assets', title: 'All assets', desc: 'Everything you own, across every asset class. Choose a class to see its details and add data.',
+        addLabel: '', kpis: [K('Net worth', crore(total), 'Across 9 asset classes'), K('Market-linked', crore(classes.stocks.total + classes.mf.total + classes.etf.total + classes.bonds.total), 'Stocks, funds, ETFs, bonds'), K('Fixed income & retirement', crore(classes.fd.total + classes.retire.total), 'FDs, EPF, PPF, NPS'), K('Other assets', crore(classes.gold.total + classes.realestate.total + classes.cash.total), 'Gold, property, cash')]
+      };
+    } else {
+      const c = classes[sel];
+      cls = Object.assign({}, c, { title: c.label });
+    }
+    const allIds = order.market.concat(order.fixed, order.other);
+    const classCards = allIds.map((id) => {
+      const c = classes[id];
+      return { label: c.label, icon: c.icon, value: crore(c.total), count: c.count, pctText: (c.total / total * 100).toFixed(1) + '%', pick: pick(id) };
+    });
+
+    const methodsRaw = isOverview ? [] : (classes[sel].methods || []);
+    const mi = Math.min(mIdx, Math.max(0, methodsRaw.length - 1));
+    const method = methodsRaw[mi] || { help: '', submit: 'Save', fields: [] };
+    const methods = methodsRaw.map((m, i) => ({
+      label: m.label,
+      pressed: i === mi ? 'true' : 'false',
+      bg: i === mi ? 'var(--thumb)' : 'transparent',
+      color: i === mi ? 'var(--fg)' : 'var(--muted)',
+      shadow: i === mi ? 'var(--shadow)' : 'none',
+      pick: () => set({ method: i, saved: false, fileName: '' })
+    }));
+    const fields = method.fields.map((f, i) => {
+      const isFile = f.type === 'file', isSelect = f.type === 'select';
+      const hint = isFile && fileName ? '' : (f.hint || '');
+      return {
+        id: 'pf-' + sel + '-' + mi + '-' + i,
+        label: f.label, type: f.type, placeholder: f.placeholder || '', options: f.options || [],
+        accept: f.accept || '', inputMode: f.inputMode || (f.type === 'number' ? 'decimal' : 'text'),
+        isFile, isSelect, isInput: !isFile && !isSelect,
+        hint, hasHint: !!hint,
+        span: f.full ? 'span 2' : 'auto',
+        cls: f.full ? 'pf-span-2' : ''
+      };
+    });
+
+    return {
+      theme, isDark: theme === 'dark', isLight: theme !== 'dark',
+      themeLabel: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      toggleTheme: () => set({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      menuOpen, menuOpenStr: menuOpen ? 'true' : 'false',
+      chevron: menuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+      toggleMenu: () => set({ menuOpen: !menuOpen }),
+      closeMenu: () => set({ menuOpen: false }),
+      totalText: crore(total),
+      groups, cls, classCards,
+      isOverview, isClass: !isOverview,
+      panelOpen: !isOverview && panelOpen,
+      panelOpenStr: !isOverview && panelOpen ? 'true' : 'false',
+      togglePanel: () => set({ panel: !panelOpen, saved: false }),
+      closePanel: () => set({ panel: false, saved: false }),
+      hasMethods: methods.length > 1,
+      methods, method, fields,
+      fileText: fileName ? fileName : 'Drop a file or browse',
+      onFile: (e) => { const f = e && e.target && e.target.files && e.target.files[0]; set({ fileName: f ? f.name : '' }); },
+      saved,
+      savedText: 'Added to ' + (cls.label || '') + ' (design demo, nothing is stored)',
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ saved: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
