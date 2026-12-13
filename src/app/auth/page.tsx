@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AppLoader } from "@/components/AppLoader";
 import { AuthHero } from "@/components/AuthHero";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -156,6 +157,14 @@ export default function AuthPage() {
 
   const inputBorder = error ? "var(--danger)" : "var(--line)";
 
+  if (step === "done") {
+    return (
+      <AppLoader
+        messages={signin ? ["Signing you in…", "Loading your portfolio…"] : ["Setting up your account…", "Building your dashboard…"]}
+      />
+    );
+  }
+
   return (
     <div style={{ width: "100%", minHeight: "100vh", display: "flex", flexWrap: "wrap", background: "var(--bg)", color: "var(--fg)", boxSizing: "border-box" }}>
       <AuthHero />
@@ -167,7 +176,7 @@ export default function AuthPage() {
 
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 28 }}>
-            {step !== "profile" && step !== "done" && (
+            {step !== "profile" && (
               <div role="group" aria-label="Choose sign in or sign up" style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", padding: 4, borderRadius: 14, background: "var(--seg)", border: "1px solid var(--line)" }}>
                 <span aria-hidden="true" className="pf-thumb" style={{ position: "absolute", top: 4, bottom: 4, left: 4, width: "calc(50% - 4px)", borderRadius: 10, background: "var(--thumb)", boxShadow: "var(--shadow)", transform: signin ? "translateX(0%)" : "translateX(100%)" }} />
                 <button type="button" onClick={() => { setMode("signin"); resetAuthState(); }} aria-pressed={signin} style={{ position: "relative", height: 44, border: 0, background: "none", font: "inherit", fontSize: 15, fontWeight: 600, color: signin ? "var(--fg)" : "var(--muted)", cursor: "pointer", borderRadius: 10 }}>Sign In</button>
@@ -269,18 +278,6 @@ export default function AuthPage() {
               </form>
             )}
 
-            {step === "done" && (
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 16 }}>
-                <span style={{ width: 64, height: 64, borderRadius: 20, background: "var(--accent-soft)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
-                </span>
-                <h1 className="font-display" style={{ margin: 0, fontSize: 28, fontWeight: 600 }}>{signin ? "You’re signed in" : "Your account is ready"}</h1>
-                <p style={{ margin: 0, color: "var(--muted)" }}>Taking you to your dashboard…</p>
-                <button type="button" onClick={() => router.push("/home")} className="pf-primary" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", height: 48, padding: "0 24px", borderRadius: 12, border: 0, background: "var(--accent)", color: "var(--accent-fg)", fontSize: 15, fontWeight: 600, cursor: "pointer" }}>
-                  Go to dashboard
-                </button>
-              </div>
-            )}
           </div>
         </div>
 

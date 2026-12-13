@@ -47,8 +47,18 @@
 .pf .pf-pop { animation: pf-pop .16s ease-out; transform-origin: top right; }
 .pf .pf-tabs::-webkit-scrollbar { display: none; }
 
+/* Ported from design/styles/loader.css — see design/HANDOFF.md */
+@keyframes pf-draw { 0% { stroke-dashoffset: 24; opacity: 1; } 45% { stroke-dashoffset: 0; opacity: 1; } 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.pf .pf-draw { stroke-dasharray: 24; stroke-dashoffset: 24; animation: pf-draw 1.8s ease-in-out infinite; }
+@keyframes pf-rot { to { transform: rotate(360deg); } }
+.pf .pf-ring { animation: pf-rot 1.2s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pf-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.pf .pf-breathe { animation: pf-breathe 1.8s ease-in-out infinite; }
+.pf .pf-fade { transition: opacity .3s ease, transform .3s ease; }
+.pf .pf-fill { transition: width .3s ease; }
+
 @media (prefers-reduced-motion: reduce) {
-  .pf .pf-pulse, .pf .pf-spin, .pf .pf-pop, .pf .pf-marquee { animation: none; }
+  .pf .pf-pulse, .pf .pf-spin, .pf .pf-pop, .pf .pf-marquee, .pf .pf-draw, .pf .pf-ring, .pf .pf-breathe { animation: none; }
   .pf, .pf * { transition: none !important; }
 }
 @media (max-width: 900px) {

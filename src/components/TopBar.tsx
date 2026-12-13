@@ -31,6 +31,8 @@ export function TopBar() {
   const signOut = async () => {
     try {
       await api.post("/v1/auth/logout");
+    } catch {
+      // already logged out / expired token — still proceed to /auth below
     } finally {
       router.push("/auth");
     }

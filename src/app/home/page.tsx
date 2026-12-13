@@ -25,6 +25,7 @@ export default function DashboardPage() {
         setSips(s);
         setTransactions(t);
       })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 

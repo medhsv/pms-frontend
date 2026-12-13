@@ -190,7 +190,7 @@ function SipCard({ accountId }: { accountId: string }) {
 
   const load = () => {
     setLoading(true);
-    api.get<SipScheduleOut[]>(`/v1/sip-schedules?account_id=${accountId}`).then(setSips).finally(() => setLoading(false));
+    api.get<SipScheduleOut[]>(`/v1/sip-schedules?account_id=${accountId}`).then(setSips).catch(() => {}).finally(() => setLoading(false));
   };
 
   useEffect(() => {
@@ -328,7 +328,7 @@ function TransactionsCard({ accountId }: { accountId: string }) {
 
   const load = () => {
     setLoading(true);
-    api.get<TransactionOut[]>(`/v1/transactions?account_id=${accountId}`).then(setTransactions).finally(() => setLoading(false));
+    api.get<TransactionOut[]>(`/v1/transactions?account_id=${accountId}`).then(setTransactions).catch(() => {}).finally(() => setLoading(false));
   };
 
   useEffect(() => {
