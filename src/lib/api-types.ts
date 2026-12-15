@@ -282,6 +282,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/assets/equity-upsert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upsert Equity Asset */
+        post: operations["upsert_equity_asset_v1_assets_equity_upsert_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/transactions": {
         parameters: {
             query?: never;
@@ -294,6 +311,504 @@ export interface paths {
         put?: never;
         /** Create Transaction */
         post: operations["create_transaction_v1_transactions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingestion/ecas/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Ecas */
+        post: operations["preview_ecas_v1_ingestion_ecas_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingestion/ecas/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Ecas */
+        post: operations["confirm_ecas_v1_ingestion_ecas_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingestion/csv-mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Csv Mappings */
+        get: operations["list_csv_mappings_v1_ingestion_csv_mappings_get"];
+        put?: never;
+        /** Create Csv Mapping */
+        post: operations["create_csv_mapping_v1_ingestion_csv_mappings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingestion/csv/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Csv */
+        post: operations["preview_csv_v1_ingestion_csv_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ingestion/csv/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Csv */
+        post: operations["confirm_csv_v1_ingestion_csv_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/run-eod-job": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Trigger Eod Job
+         * @description Manual trigger for the nightly EOD job — RBAC model's "SUPER_ADMIN:
+         *     manual EOD/AI cron triggers" capability. The scheduled version runs
+         *     automatically from app/scheduler.py; this is for ops/testing.
+         */
+        post: operations["trigger_eod_job_v1_admin_run_eod_job_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analytics/portfolio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Portfolio Analytics */
+        get: operations["get_portfolio_analytics_v1_analytics_portfolio_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analytics/overlap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Overlap */
+        get: operations["get_overlap_v1_analytics_overlap_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analytics/fund-holdings-snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Fund Holdings Snapshot */
+        post: operations["upload_fund_holdings_snapshot_v1_analytics_fund_holdings_snapshot_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/analytics/net-worth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Net Worth */
+        get: operations["get_net_worth_v1_analytics_net_worth_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/net-worth-assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Net Worth Assets */
+        get: operations["list_net_worth_assets_v1_net_worth_assets_get"];
+        put?: never;
+        /** Create Net Worth Asset */
+        post: operations["create_net_worth_asset_v1_net_worth_assets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/net-worth-assets/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Net Worth Asset */
+        delete: operations["delete_net_worth_asset_v1_net_worth_assets__item_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Net Worth Asset */
+        patch: operations["update_net_worth_asset_v1_net_worth_assets__item_id__patch"];
+        trace?: never;
+    };
+    "/v1/goals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Goals */
+        get: operations["list_goals_v1_goals_get"];
+        put?: never;
+        /** Create Goal */
+        post: operations["create_goal_v1_goals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/goals/{goal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Goal */
+        delete: operations["delete_goal_v1_goals__goal_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Goal */
+        patch: operations["update_goal_v1_goals__goal_id__patch"];
+        trace?: never;
+    };
+    "/v1/ai-preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Ai Preferences */
+        get: operations["get_ai_preferences_v1_ai_preferences_get"];
+        /** Update Ai Preferences */
+        put: operations["update_ai_preferences_v1_ai_preferences_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/watchlist": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Watchlist */
+        get: operations["list_watchlist_v1_watchlist_get"];
+        put?: never;
+        /** Add Watchlist Item */
+        post: operations["add_watchlist_item_v1_watchlist_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/watchlist/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Watchlist Item */
+        delete: operations["delete_watchlist_item_v1_watchlist__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/intelligence/asset-insights/{asset_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Asset Insight */
+        get: operations["get_asset_insight_v1_intelligence_asset_insights__asset_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/intelligence/news-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get News Feed
+         * @description Recent headlines for every asset this user holds or watches — RLS
+         *     scopes the `transactions`/`watchlist_items` subqueries to this user
+         *     automatically, so this is a purely per-tenant read (no app_worker).
+         */
+        get: operations["get_news_feed_v1_intelligence_news_feed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/intelligence/insights-feed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Insights Feed
+         * @description Latest insight per asset this user holds or watches.
+         */
+        get: operations["get_insights_feed_v1_intelligence_insights_feed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/intelligence/refresh-news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh Portfolio News
+         * @description On-demand refresh for the News screen's "your portfolio news"
+         *     section — only this user's own held/watchlisted assets, not the global
+         *     batch every user's intraday job covers.
+         */
+        post: operations["refresh_portfolio_news_v1_intelligence_refresh_news_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/intelligence/general-news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get General News */
+        get: operations["get_general_news_v1_intelligence_general_news_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/intelligence/refresh-general-news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Refresh General News Now
+         * @description On-demand refresh for the News screen's "general financial news"
+         *     section. Not user-scoped — this refreshes the one shared feed everyone
+         *     sees — any authenticated user can trigger it.
+         */
+        post: operations["refresh_general_news_now_v1_intelligence_refresh_general_news_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/goals/{goal_id}/assess": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Assess Goal Now */
+        post: operations["assess_goal_now_v1_goals__goal_id__assess_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/goals/{goal_id}/assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Goal Assessments */
+        get: operations["list_goal_assessments_v1_goals__goal_id__assessments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/run-news-job": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Trigger News Job
+         * @description Manual trigger for the intraday asset-insights/general-news/purge
+         *     job — same ops/testing purpose as pricing's /v1/admin/run-eod-job. The
+         *     scheduled version runs automatically from app/scheduler.py, every
+         *     `settings.news_job_interval_hours`.
+         */
+        post: operations["trigger_news_job_v1_admin_run_news_job_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/run-goal-assessments-job": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Trigger Goal Assessments Job
+         * @description Manual trigger for the once-a-day due-goal-assessments job.
+         */
+        post: operations["trigger_goal_assessments_job_v1_admin_run_goal_assessments_job_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -359,6 +874,41 @@ export interface components {
             /** Account Identifier */
             account_identifier?: string | null;
         };
+        /** AiPreferencesOut */
+        AiPreferencesOut: {
+            /** Review Frequency */
+            review_frequency: string;
+            /** Preferred Day */
+            preferred_day: number | null;
+            /** Last Evaluated At */
+            last_evaluated_at: string | null;
+            /** Next Due At */
+            next_due_at: string | null;
+        };
+        /** AiPreferencesUpdate */
+        AiPreferencesUpdate: {
+            /** Review Frequency */
+            review_frequency: string;
+            /** Preferred Day */
+            preferred_day?: number | null;
+        };
+        /** AssetInsightOut */
+        AssetInsightOut: {
+            /** Asset Id */
+            asset_id: string;
+            /** Asset Name */
+            asset_name?: string | null;
+            /** Generated At */
+            generated_at: string;
+            /** Summary */
+            summary: string;
+            /** Sentiment Tag */
+            sentiment_tag: string | null;
+            /** Similar Assets */
+            similar_assets: {
+                [key: string]: unknown;
+            }[];
+        };
         /** AssetOut */
         AssetOut: {
             /** Id */
@@ -396,6 +946,178 @@ export interface components {
             profile_complete: boolean;
             user: components["schemas"]["UserOut"];
         };
+        /** Body_preview_csv_v1_ingestion_csv_preview_post */
+        Body_preview_csv_v1_ingestion_csv_preview_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /** Broker Name */
+            broker_name: string;
+            /** Account Identifier */
+            account_identifier: string;
+            /** Account Name */
+            account_name: string;
+            /**
+             * Asset Type
+             * @default EQUITY
+             */
+            asset_type: string;
+        };
+        /** Body_preview_ecas_v1_ingestion_ecas_preview_post */
+        Body_preview_ecas_v1_ingestion_ecas_preview_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /**
+             * Password
+             * @default
+             */
+            password: string;
+        };
+        /** BrokerCsvMappingCreate */
+        BrokerCsvMappingCreate: {
+            /** Broker Name */
+            broker_name: string;
+            /** Column Mapping */
+            column_mapping: {
+                [key: string]: unknown;
+            };
+        };
+        /** BrokerCsvMappingOut */
+        BrokerCsvMappingOut: {
+            /** Id */
+            id: string;
+            /** Broker Name */
+            broker_name: string;
+            /** Column Mapping */
+            column_mapping: {
+                [key: string]: unknown;
+            };
+        };
+        /** ConfirmRequest */
+        ConfirmRequest: {
+            /** Drafts */
+            drafts: components["schemas"]["DraftTransaction-Input"][];
+        };
+        /** ConfirmResult */
+        ConfirmResult: {
+            /** Inserted */
+            inserted: number;
+            /** Duplicates */
+            duplicates: number;
+        };
+        /**
+         * DraftTransaction
+         * @description One normalized-but-not-yet-committed transaction. Every ingestion
+         *     adapter (eCAS, CSV, and later broker API sync) produces this same shape
+         *     from a `.../preview` endpoint; the frontend shows it for review, then
+         *     posts the (possibly edited/filtered) list back to the matching
+         *     `.../confirm` endpoint, which is the only step that actually writes to
+         *     `transactions` — see Phase 2's resolved open questions.
+         */
+        "DraftTransaction-Input": {
+            /** Account Identifier */
+            account_identifier: string;
+            /** Account Name */
+            account_name: string;
+            /** Broker Or Amc */
+            broker_or_amc?: string | null;
+            /** Asset Type */
+            asset_type: string;
+            /** Isin */
+            isin?: string | null;
+            /** Amfi Code */
+            amfi_code?: string | null;
+            /** Asset Name */
+            asset_name: string;
+            /**
+             * Txn Date
+             * Format: date
+             */
+            txn_date: string;
+            /** Txn Type */
+            txn_type: string;
+            /** Units */
+            units: number | string;
+            /** Price */
+            price: number | string;
+            /** Amount */
+            amount: number | string;
+            /**
+             * Fees
+             * @default 0
+             */
+            fees: number | string;
+            /**
+             * Is Approximate
+             * @default false
+             */
+            is_approximate: boolean;
+            /** Fingerprint */
+            fingerprint: string;
+            /** Duplicate */
+            duplicate: boolean;
+            /** Source */
+            source: string;
+        };
+        /**
+         * DraftTransaction
+         * @description One normalized-but-not-yet-committed transaction. Every ingestion
+         *     adapter (eCAS, CSV, and later broker API sync) produces this same shape
+         *     from a `.../preview` endpoint; the frontend shows it for review, then
+         *     posts the (possibly edited/filtered) list back to the matching
+         *     `.../confirm` endpoint, which is the only step that actually writes to
+         *     `transactions` — see Phase 2's resolved open questions.
+         */
+        "DraftTransaction-Output": {
+            /** Account Identifier */
+            account_identifier: string;
+            /** Account Name */
+            account_name: string;
+            /** Broker Or Amc */
+            broker_or_amc?: string | null;
+            /** Asset Type */
+            asset_type: string;
+            /** Isin */
+            isin?: string | null;
+            /** Amfi Code */
+            amfi_code?: string | null;
+            /** Asset Name */
+            asset_name: string;
+            /**
+             * Txn Date
+             * Format: date
+             */
+            txn_date: string;
+            /** Txn Type */
+            txn_type: string;
+            /** Units */
+            units: string;
+            /** Price */
+            price: string;
+            /** Amount */
+            amount: string;
+            /**
+             * Fees
+             * @default 0
+             */
+            fees: string;
+            /**
+             * Is Approximate
+             * @default false
+             */
+            is_approximate: boolean;
+            /** Fingerprint */
+            fingerprint: string;
+            /** Duplicate */
+            duplicate: boolean;
+            /** Source */
+            source: string;
+        };
         /** EmailRequestOtpRequest */
         EmailRequestOtpRequest: {
             /**
@@ -414,6 +1136,139 @@ export interface components {
             /** Otp */
             otp: string;
         };
+        /** EquityUpsertRequest */
+        EquityUpsertRequest: {
+            /** Ticker */
+            ticker: string;
+            /** Name */
+            name: string;
+            /** Isin */
+            isin?: string | null;
+            /**
+             * Asset Type
+             * @default EQUITY
+             */
+            asset_type: string;
+        };
+        /** FundHoldingsSnapshotRow */
+        FundHoldingsSnapshotRow: {
+            /** Broker Scheme Amfi Code */
+            broker_scheme_amfi_code: string;
+            /** Holding Stock Isin */
+            holding_stock_isin: string;
+            /** Holding Stock Name */
+            holding_stock_name: string;
+            /** Weight Pct */
+            weight_pct: number | string;
+        };
+        /** FundHoldingsSnapshotUpload */
+        FundHoldingsSnapshotUpload: {
+            /**
+             * As Of Month
+             * Format: date
+             */
+            as_of_month: string;
+            /** Rows */
+            rows: components["schemas"]["FundHoldingsSnapshotRow"][];
+        };
+        /** GeneralNewsDigestOut */
+        GeneralNewsDigestOut: {
+            /** Generated At */
+            generated_at: string;
+            /** Summary */
+            summary: string;
+            /** Headline Count */
+            headline_count: number;
+        };
+        /** GeneralNewsItemOut */
+        GeneralNewsItemOut: {
+            /** Scope */
+            scope: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Published At */
+            published_at: string;
+        };
+        /** GeneralNewsOut */
+        GeneralNewsOut: {
+            digest: components["schemas"]["GeneralNewsDigestOut"] | null;
+            /** Headlines */
+            headlines: components["schemas"]["GeneralNewsItemOut"][];
+        };
+        /** GoalAssessmentOut */
+        GoalAssessmentOut: {
+            /** Id */
+            id: string;
+            /** Goal Id */
+            goal_id: string;
+            /** Generated At */
+            generated_at: string;
+            /** Metrics Snapshot */
+            metrics_snapshot: {
+                [key: string]: unknown;
+            };
+            /** Ai Narrative */
+            ai_narrative: {
+                [key: string]: unknown;
+            };
+        };
+        /** GoalCreate */
+        GoalCreate: {
+            /** Name */
+            name: string;
+            /** Target Amount */
+            target_amount: number | string;
+            /**
+             * Target Date
+             * Format: date
+             */
+            target_date: string;
+            /** Target Allocation */
+            target_allocation: {
+                [key: string]: number | string;
+            };
+            /** Monthly Sip */
+            monthly_sip?: number | string | null;
+        };
+        /** GoalOut */
+        GoalOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Target Amount */
+            target_amount: string;
+            /**
+             * Target Date
+             * Format: date
+             */
+            target_date: string;
+            /** Target Allocation */
+            target_allocation: {
+                [key: string]: string;
+            };
+            /** Monthly Sip */
+            monthly_sip: string | null;
+            /** Created At */
+            created_at: string;
+        };
+        /** GoalUpdate */
+        GoalUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Target Amount */
+            target_amount?: number | string | null;
+            /** Target Date */
+            target_date?: string | null;
+            /** Target Allocation */
+            target_allocation?: {
+                [key: string]: number | string;
+            } | null;
+            /** Monthly Sip */
+            monthly_sip?: number | string | null;
+        };
         /** GoogleAuthRequest */
         GoogleAuthRequest: {
             /** Id Token */
@@ -423,6 +1278,146 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HoldingOut */
+        HoldingOut: {
+            /** Asset Id */
+            asset_id: string;
+            /** Asset Name */
+            asset_name: string;
+            /** Asset Type */
+            asset_type: string;
+            /** Market Cap Tier */
+            market_cap_tier: string | null;
+            /** Sebi Category */
+            sebi_category: string | null;
+            /** Units */
+            units: string;
+            /** Cost Basis */
+            cost_basis: string;
+            /** Current Price */
+            current_price: string | null;
+            /** Current Value */
+            current_value: string | null;
+            /** Xirr */
+            xirr: number | null;
+        };
+        /** NetWorthAssetCreate */
+        NetWorthAssetCreate: {
+            /** Asset Class */
+            asset_class: string;
+            /** Institution Name */
+            institution_name?: string | null;
+            /** Current Value */
+            current_value: number | string;
+            /** Interest Rate */
+            interest_rate?: number | string | null;
+            /** Maturity Date */
+            maturity_date?: string | null;
+        };
+        /** NetWorthAssetOut */
+        NetWorthAssetOut: {
+            /** Id */
+            id: string;
+            /** Asset Class */
+            asset_class: string;
+            /** Institution Name */
+            institution_name: string | null;
+            /** Current Value */
+            current_value: string;
+            /** Interest Rate */
+            interest_rate: string | null;
+            /** Maturity Date */
+            maturity_date: string | null;
+            /** Last Updated At */
+            last_updated_at: string;
+        };
+        /** NetWorthAssetUpdate */
+        NetWorthAssetUpdate: {
+            /** Institution Name */
+            institution_name?: string | null;
+            /** Current Value */
+            current_value?: number | string | null;
+            /** Interest Rate */
+            interest_rate?: number | string | null;
+            /** Maturity Date */
+            maturity_date?: string | null;
+        };
+        /** NetWorthOut */
+        NetWorthOut: {
+            /** Market Portfolio Value */
+            market_portfolio_value: string;
+            /** Net Worth Assets Total */
+            net_worth_assets_total: string;
+            /** Total Net Worth */
+            total_net_worth: string;
+            /** By Asset Class */
+            by_asset_class: {
+                [key: string]: string;
+            };
+        };
+        /** NewsFeedItemOut */
+        NewsFeedItemOut: {
+            /** Asset Id */
+            asset_id: string;
+            /** Asset Name */
+            asset_name: string;
+            /** Title */
+            title: string;
+            /** Url */
+            url: string;
+            /** Published At */
+            published_at: string;
+        };
+        /** OverlapPairOut */
+        OverlapPairOut: {
+            /** Fund A Asset Id */
+            fund_a_asset_id: string;
+            /** Fund A Name */
+            fund_a_name: string;
+            /** Fund B Asset Id */
+            fund_b_asset_id: string;
+            /** Fund B Name */
+            fund_b_name: string;
+            /** Overlap Pct */
+            overlap_pct: string;
+            /** Top Shared Stocks */
+            top_shared_stocks: string[];
+        };
+        /** PortfolioAnalyticsOut */
+        PortfolioAnalyticsOut: {
+            /** Holdings */
+            holdings: components["schemas"]["HoldingOut"][];
+            /** Total Cost Basis */
+            total_cost_basis: string;
+            /** Total Current Value */
+            total_current_value: string;
+            /** Portfolio Xirr */
+            portfolio_xirr: number | null;
+            /** Market Cap Mix */
+            market_cap_mix: {
+                [key: string]: string;
+            };
+            /** Category Mix */
+            category_mix: {
+                [key: string]: string;
+            };
+            /** Unpriced Asset Ids */
+            unpriced_asset_ids: string[];
+        };
+        /** PreviewResponse */
+        PreviewResponse: {
+            /** Source */
+            source: string;
+            /** Parser */
+            parser: string;
+            /** Drafts */
+            drafts: components["schemas"]["DraftTransaction-Output"][];
+            /**
+             * Warnings
+             * @default []
+             */
+            warnings: string[];
         };
         /** ProfileCompleteRequest */
         ProfileCompleteRequest: {
@@ -564,10 +1559,23 @@ export interface components {
             /** Fees */
             fees: string;
             /**
+             * Is Approximate
+             * @default false
+             */
+            is_approximate: boolean;
+            /**
              * Duplicate
              * @default false
              */
             duplicate: boolean;
+            /** Asset Name */
+            asset_name?: string | null;
+            /** Asset Type */
+            asset_type?: string | null;
+            /** Isin */
+            isin?: string | null;
+            /** Amfi Code */
+            amfi_code?: string | null;
         };
         /** UserOut */
         UserOut: {
@@ -600,6 +1608,30 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WatchlistItemCreate */
+        WatchlistItemCreate: {
+            /** Asset Id */
+            asset_id: string;
+            /** Notes */
+            notes?: string | null;
+        };
+        /** WatchlistItemOut */
+        WatchlistItemOut: {
+            /** Id */
+            id: string;
+            /** Asset Id */
+            asset_id: string;
+            /** Asset Name */
+            asset_name: string;
+            /** Asset Type */
+            asset_type: string;
+            /** Notes */
+            notes: string | null;
+            /** Current Price */
+            current_price: string | null;
+            /** Created At */
+            created_at: string;
         };
     };
     responses: never;
@@ -1279,6 +2311,39 @@ export interface operations {
             };
         };
     };
+    upsert_equity_asset_v1_assets_equity_upsert_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquityUpsertRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_transactions_v1_transactions_get: {
         parameters: {
             query?: {
@@ -1339,6 +2404,906 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_ecas_v1_ingestion_ecas_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_preview_ecas_v1_ingestion_ecas_preview_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_ecas_v1_ingestion_ecas_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_csv_mappings_v1_ingestion_csv_mappings_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrokerCsvMappingOut"][];
+                };
+            };
+        };
+    };
+    create_csv_mapping_v1_ingestion_csv_mappings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BrokerCsvMappingCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BrokerCsvMappingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_csv_v1_ingestion_csv_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_preview_csv_v1_ingestion_csv_preview_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_csv_v1_ingestion_csv_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConfirmResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    trigger_eod_job_v1_admin_run_eod_job_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_portfolio_analytics_v1_analytics_portfolio_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortfolioAnalyticsOut"];
+                };
+            };
+        };
+    };
+    get_overlap_v1_analytics_overlap_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverlapPairOut"][];
+                };
+            };
+        };
+    };
+    upload_fund_holdings_snapshot_v1_analytics_fund_holdings_snapshot_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FundHoldingsSnapshotUpload"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_net_worth_v1_analytics_net_worth_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetWorthOut"];
+                };
+            };
+        };
+    };
+    list_net_worth_assets_v1_net_worth_assets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetWorthAssetOut"][];
+                };
+            };
+        };
+    };
+    create_net_worth_asset_v1_net_worth_assets_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetWorthAssetCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetWorthAssetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_net_worth_asset_v1_net_worth_assets__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_net_worth_asset_v1_net_worth_assets__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NetWorthAssetUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetWorthAssetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_goals_v1_goals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoalOut"][];
+                };
+            };
+        };
+    };
+    create_goal_v1_goals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoalCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_goal_v1_goals__goal_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_goal_v1_goals__goal_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GoalUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_ai_preferences_v1_ai_preferences_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiPreferencesOut"];
+                };
+            };
+        };
+    };
+    update_ai_preferences_v1_ai_preferences_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiPreferencesUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiPreferencesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_watchlist_v1_watchlist_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistItemOut"][];
+                };
+            };
+        };
+    };
+    add_watchlist_item_v1_watchlist_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WatchlistItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WatchlistItemOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_watchlist_item_v1_watchlist__item_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_asset_insight_v1_intelligence_asset_insights__asset_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                asset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssetInsightOut"] | null;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_news_feed_v1_intelligence_news_feed_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewsFeedItemOut"][];
+                };
+            };
+        };
+    };
+    get_insights_feed_v1_intelligence_insights_feed_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssetInsightOut"][];
+                };
+            };
+        };
+    };
+    refresh_portfolio_news_v1_intelligence_refresh_news_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    get_general_news_v1_intelligence_general_news_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneralNewsOut"];
+                };
+            };
+        };
+    };
+    refresh_general_news_now_v1_intelligence_refresh_general_news_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    assess_goal_now_v1_goals__goal_id__assess_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoalAssessmentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_goal_assessments_v1_goals__goal_id__assessments_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                goal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GoalAssessmentOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    trigger_news_job_v1_admin_run_news_job_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    trigger_goal_assessments_job_v1_admin_run_goal_assessments_job_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
         };

@@ -13,6 +13,8 @@ const ICONS: Record<string, string> = {
   insights: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z",
   news: "M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3",
   portfolio: "M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18",
+  goals: "M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+  watchlist: "M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
 };
 
 const TABS = [
@@ -20,6 +22,8 @@ const TABS = [
   { id: "insights", label: "AI Insights", href: "/home/insights" },
   { id: "news", label: "News", href: "/home/news" },
   { id: "portfolio", label: "Portfolio Manager", href: "/home/portfolio" },
+  { id: "goals", label: "Goals", href: "/home/goals" },
+  { id: "watchlist", label: "Watchlist", href: "/home/watchlist" },
 ];
 
 export function TopBar() {

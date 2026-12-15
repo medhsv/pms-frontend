@@ -3,40 +3,47 @@
 import { useEffect, useState } from "react";
 import { useUser } from "@/components/UserProvider";
 import { api } from "@/lib/api";
-import type { AccountOut, SipScheduleOut, TransactionOut } from "@/lib/types";
+import type { NetWorthOut, PortfolioAnalyticsOut, SipScheduleOut, TransactionOut } from "@/lib/types";
 
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
+const pct = (n: number) => `${n >= 0 ? "+" : ""}${(n * 100).toFixed(1)}%`;
 
 export default function DashboardPage() {
   const { user } = useUser();
-  const [accounts, setAccounts] = useState<AccountOut[]>([]);
   const [sips, setSips] = useState<SipScheduleOut[]>([]);
   const [transactions, setTransactions] = useState<TransactionOut[]>([]);
+  const [analytics, setAnalytics] = useState<PortfolioAnalyticsOut | null>(null);
+  const [netWorth, setNetWorth] = useState<NetWorthOut | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
-      api.get<AccountOut[]>("/v1/accounts"),
       api.get<SipScheduleOut[]>("/v1/sip-schedules"),
       api.get<TransactionOut[]>("/v1/transactions"),
+      api.get<PortfolioAnalyticsOut>("/v1/analytics/portfolio"),
+      api.get<NetWorthOut>("/v1/analytics/net-worth"),
     ])
-      .then(([a, s, t]) => {
-        setAccounts(a);
+      .then(([s, t, a, n]) => {
         setSips(s);
         setTransactions(t);
+        setAnalytics(a);
+        setNetWorth(n);
       })
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 
-  const totalInvested = transactions.filter((t) => t.txn_type === "BUY").reduce((sum, t) => sum + parseFloat(t.amount), 0);
   const activeSips = sips.filter((s) => s.status === "ACTIVE").length;
+  const totalCost = analytics ? Number(analytics.total_cost_basis) : 0;
+  const totalValue = analytics ? Number(analytics.total_current_value) : 0;
+  const totalReturn = totalValue - totalCost;
+  const hasUnpriced = (analytics?.unpriced_asset_ids.length || 0) > 0;
   const now = new Date();
   const greeting = now.getHours() < 12 ? "Good morning" : now.getHours() < 17 ? "Good afternoon" : "Good evening";
   const dateText = now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div className="pf-body" style={{ width: "100%", padding: "32px 32px 48px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 24 }}>
+    <div className="pf-body" style={{ width: "100%", flex: 1, padding: "32px 32px 48px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 24 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 16 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           <span style={{ fontSize: 14, color: "var(--muted)" }}>{dateText}</span>
@@ -46,14 +53,20 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="pf-kpis" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16 }}>
-        <Kpi label="Total invested" value={loading ? "…" : inr(totalInvested)} hint="Sum of all logged BUY transactions" />
-        <Kpi label="Accounts" value={loading ? "…" : String(accounts.length)} hint="Manually tracked and shared accounts" />
-        <Kpi label="Active SIPs" value={loading ? "…" : String(activeSips)} hint={`${sips.length} total, ${activeSips} active`} />
+      <div className="pf-kpis" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 16 }}>
+        <Kpi label="Current value" value={loading ? "…" : inr(totalValue)} hint={hasUnpriced ? "Some holdings aren't priced yet" : "Across all holdings"} />
+        <Kpi
+          label="Total returns"
+          value={loading ? "…" : `${totalReturn >= 0 ? "+" : "-"}${inr(Math.abs(totalReturn))}`}
+          hint={loading || totalCost === 0 ? "No cost basis yet" : pct(totalReturn / totalCost)}
+        />
+        <Kpi label="XIRR" value={loading || analytics?.portfolio_xirr == null ? "—" : pct(analytics.portfolio_xirr)} hint="Portfolio-wide, since first transaction" />
+        <Kpi label="Net worth" value={loading || !netWorth ? "…" : inr(Number(netWorth.total_net_worth))} hint="Market portfolio + manually tracked assets" />
       </div>
 
       <p style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>
-        Live net worth, returns and AI insights arrive once the pricing and analytics engine (Phase 3) and AI layer (Phase 4) are built — this is Phase 1's bookkeeping view only.
+        Pricing, cost basis and XIRR are computed from the nightly EOD job (AMFI NAVs + NSE-listed
+        equity prices). AI insights and goal tracking arrive once Phase 4 is built.
       </p>
 
       <section aria-label="Recent transactions" style={{ background: "var(--card)", border: "1px solid var(--line)", borderRadius: 20, padding: "24px 0 8px", display: "flex", flexDirection: "column", gap: 12 }}>
